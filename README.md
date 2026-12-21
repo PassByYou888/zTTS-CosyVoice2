@@ -14,7 +14,7 @@ zTTS 系列把每个 TTS 后端拆成一个可独立下载、独立运行、独�
 - **响应式 WebUI / 手机网页 Demo（1515）**：`demos/web/_1515_ZTTS_CosyVoice2_WebUI/`，桌面与手机浏览器输入文字，经 LingoFuse HTTP Bridge 的 `POST /TTS/tts.synthesize` 合成、播放、下载 WAV；带三步傻瓜化引导，首次加载 1–2 分钟提示。
 - **文本文件批量合成 Demo（1516）**：`demos/file_batch/_1516_ZTTS_CosyVoice2_FileReader/`，读取 `.txt` 逐段合成，输出编号 WAV、`manifest.json` 与带播放器的 `report.html`。
 - **Linux 支持**：同一套 Python 服务与 Demo 提供 `scripts/setup_linux.sh`、`scripts/run_selftest.sh`、`scripts/start_service.sh`、`demos/web/.../start_web_demo.sh`；`config.py` 自动把 `Scripts/python.exe` 适配为 `bin/python`。
-- **实测验证（2026-12-22，TestHost-5，Windows x64，独立 NVIDIA GPU）**：FPC 3.2.2 编译通过；Pascal Demo `10/10 PASS`；GPU 与 CPU 自检均 `ok=true`；WebUI 与文件批处理 Demo 真实合成成功；模型校验 `1/1`（12/12 文件）；下载器抽样下载校验通过。
+- **实测验证（2026-12-22，GPU 环境（CUDA），Windows x64，GPU 环境（CUDA））**：FPC 3.2.2 编译通过；Pascal Demo `10/10 PASS`；GPU 与 CPU 自检均 `ok=true`；WebUI 与文件批处理 Demo 真实合成成功；模型校验 `1/1`（12/12 文件）；下载器抽样下载校验通过。
 
 ## 新手最短路径（Windows x64）
 
@@ -34,7 +34,7 @@ powershell -ExecutionPolicy Bypass -File demos\web\_1515_ZTTS_CosyVoice2_WebUI\s
 ## CPU 与 GPU 可以运行吗？
 
 - **CPU：可以。** `config/service.json` 中 `device` 默认 `auto`，没有 CUDA 时自动使用 CPU；`device=cpu` 会强制 CPU 并在导入 torch 前屏蔽 CUDA。实测 CPU 自检 `ok=true`：5.4 秒音频，synth 14.625 秒，RTF 2.708。
-- **GPU：推荐，已验证。** TestHost-5（独立 NVIDIA GPU，CUDA 12.6 驱动，`torch 2.6.0+cu124`）实测 GPU 自检 `ok=true`：6.4 秒音频，synth 10.471 秒，RTF 1.636；Pascal CLI 合成 9.56 秒音频，synth 15.35 秒，RTF 1.61；WebUI 暖机后 14.72 秒音频，synth 19.81 秒，RTF 1.346。
+- **GPU：推荐，已验证。** GPU 环境（CUDA，`torch 2.6.0+cu124`）实测 GPU 自检 `ok=true`：6.4 秒音频，synth 10.471 秒，RTF 1.636；Pascal CLI 合成 9.56 秒音频，synth 15.35 秒，RTF 1.61；WebUI 暖机后 14.72 秒音频，synth 19.81 秒，RTF 1.346。
 - 仅当 `device=cuda/gpu` 而 CUDA 不可用时，worker 会明确报错；默认 `auto` 不会卡住。
 - 详细安装步骤、依赖与排错见 [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md)。
 
@@ -202,7 +202,7 @@ flowchart LR
 - `docs/`：依赖说明、模型说明、Demo 总览、构建运行与 API 文档。
 - `LICENSES/`、`THIRD_PARTY_NOTICES.md`、`LICENSE`：许可证与第三方声明。
 
-## 实测记录（2026-12-22，TestHost-5，Windows x64 + 独立 NVIDIA GPU）
+## 实测记录（2026-12-22，GPU 环境（CUDA），Windows x64 + GPU 环境（CUDA））
 
 - **Pascal Demo 10/10 PASS**：`service_ready`、`client_connect`、`info`、`list_engines`、`list_voices_cosyvoice2`、`synth_cosyvoice2`、`error_unknown_engine`、`error_empty_text`、`workers_ready`、`service_stopped`；合成 9.56 秒 WAV（24 kHz，917,840 B），synth 15.35 秒，RTF 1.61。
 - **服务自检（GPU/CUDA）**：`device=cuda`，`ok=true`，6.4 秒音频，synth 10.471 秒，RTF 1.636（`source-data/demo/selftest_gpu_20261222.json`）。
@@ -221,7 +221,7 @@ flowchart LR
 
 ## 已知范围
 
-- GPU / CPU / Pascal / WebUI / 文件批处理均在 Windows x64（TestHost-5）实测；Linux 脚本与路径适配已提供但未在 Linux 实机复测；macOS/ARM 未验证。
+- GPU / CPU / Pascal / WebUI / 文件批处理均在 Windows x64（GPU 环境（CUDA））实测；Linux 脚本与路径适配已提供但未在 Linux 实机复测；macOS/ARM 未验证。
 - 仅 CosyVoice2-0.5B 一个后端；不包含其它 TTS 引擎。
 - 桌面没有原生 GUI；提供 Pascal 命令行 Demo、响应式 WebUI（手机/电脑浏览器）与文本文件批量 Demo。
 - 默认 `device=auto`；`fp16=false`（NVIDIA GPU 等老卡稳定优先）。首次加载约 80–100 秒，输出采样随机性会使个别时长/RTF 略有波动。

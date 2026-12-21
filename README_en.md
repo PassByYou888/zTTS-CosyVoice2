@@ -14,12 +14,12 @@ zTTS splits each TTS backend into an independently downloadable, runnable, and p
 - **Responsive WebUI / mobile demo (1515)**: `demos/web/_1515_ZTTS_CosyVoice2_WebUI/` lets desktop or phone browsers synthesize, play, and download WAV via LingoFuse HTTP Bridge `POST /TTS/tts.synthesize`.
 - **Text-file batch demo (1516)**: `demos/file_batch/_1516_ZTTS_CosyVoice2_FileReader/` reads a `.txt` file, synthesizes paragraph by paragraph, and writes numbered WAV files, `manifest.json`, and an offline `report.html`.
 - **Linux helpers**: `scripts/setup_linux.sh`, `scripts/run_selftest.sh`, `scripts/start_service.sh`, and `demos/web/.../start_web_demo.sh`. `config.py` translates the Windows `Scripts/python.exe` spelling to `bin/python` on POSIX automatically.
-- **Verified on 2026-12-22 (TestHost-5, Windows x64, 独立 NVIDIA GPU)**: FPC 3.2.2 build OK; Pascal demo `10/10 PASS`; GPU and CPU self-tests `ok=true`; WebUI and file batch demos synthesized real audio; model check `1/1` (12/12 files); downloader sample download verified.
+- **Verified on 2026-12-22 (GPU 环境（CUDA）, Windows x64, GPU 环境（CUDA）)**: FPC 3.2.2 build OK; Pascal demo `10/10 PASS`; GPU and CPU self-tests `ok=true`; WebUI and file batch demos synthesized real audio; model check `1/1` (12/12 files); downloader sample download verified.
 
 ## CPU and GPU
 
 - **CPU: works.** `device` defaults to `auto` and falls back to CPU when CUDA is unavailable; `device=cpu` forces CPU and hides CUDA before `torch` is imported. Measured CPU self-test: `ok=true`, 5.4 s audio, synth 14.625 s, RTF 2.708.
-- **GPU: recommended and verified.** On TestHost-5 (独立 NVIDIA GPU, CUDA 12.6 driver, `torch 2.6.0+cu124`): GPU self-test `ok=true`, 6.4 s audio, synth 10.471 s, RTF 1.636; Pascal CLI 9.56 s audio, synth 15.35 s, RTF 1.61; warm WebUI 14.72 s audio, synth 19.81 s, RTF 1.346.
+- **GPU: recommended and verified.** On GPU 环境（CUDA） (GPU 环境（CUDA）, CUDA 12.6 driver, `torch 2.6.0+cu124`): GPU self-test `ok=true`, 6.4 s audio, synth 10.471 s, RTF 1.636; Pascal CLI 9.56 s audio, synth 15.35 s, RTF 1.61; warm WebUI 14.72 s audio, synth 19.81 s, RTF 1.346.
 - Full installation details and troubleshooting: [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md) (Chinese).
 
 ## Python dependencies
@@ -121,7 +121,7 @@ flowchart LR
   C --> O["WAV output (24 kHz)"]
 ```
 
-## Verified results (2026-12-22, TestHost-5, Windows x64 + 独立 NVIDIA GPU)
+## Verified results (2026-12-22, GPU 环境（CUDA）, Windows x64 + GPU 环境（CUDA）)
 
 - Pascal demo 10/10 PASS: 9.56 s WAV (24 kHz, 917,840 B), synth 15.35 s, RTF 1.61.
 - GPU self-test: 6.4 s audio, synth 10.471 s, RTF 1.636.
@@ -134,7 +134,7 @@ flowchart LR
 
 ## Scope and limitations
 
-- GPU, CPU, Pascal, WebUI, and file batch were measured on Windows x64 (TestHost-5). Linux scripts are provided but not re-tested on Linux here; macOS/ARM are unverified.
+- GPU, CPU, Pascal, WebUI, and file batch were measured on Windows x64 (GPU 环境（CUDA）). Linux scripts are provided but not re-tested on Linux here; macOS/ARM are unverified.
 - Only the CosyVoice2-0.5B backend is included. No native desktop GUI; use the Pascal CLI, responsive WebUI, or batch demo.
 - First model load takes about 80–100 seconds; `fp16=false` by default for stability on older GPUs such as NVIDIA GPU.
 - Model weights, LingoFuse native runtime binaries, FPC, and Z core units are not committed to Git.

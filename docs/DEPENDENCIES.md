@@ -46,11 +46,11 @@ Windows 上 `pyworld` 若没有现成 wheel，需要安装 Visual Studio Build T
 - `config/service.json` 默认 `"device": "auto"`：检测到 CUDA 就用 GPU，否则用 CPU。
 - 强制 GPU：改成 `"device": "cuda"`；没有 CUDA 时 worker 会给出明确错误而不是静默退化。
 - 强制 CPU：改成 `"device": "cpu"`；worker 启动前会屏蔽 CUDA 并对模型使用 CPU。
-- 本次实测（TestHost-5，独立 NVIDIA GPU，CUDA 12.6 驱动，torch 2.6.0+cu124）：
+- 本次实测（GPU 环境（CUDA），GPU 环境（CUDA），torch 2.6.0+cu124）：
   - GPU 自检：`device=cuda`，`ok=true`，6.4 秒音频，合成 10.47 秒，RTF 1.636（`source-data/demo/selftest_gpu_20261222.json`）。
   - CPU 自检：`device=cpu`，`ok=true`，5.4 秒音频，合成 14.63 秒，RTF 2.708（`source-data/demo/selftest_cpu_20261222.json`）。
   - Pascal CLI 10/10 PASS：`cosyvoice2=ready`，合成 9.56 秒音频，synth 15.35 秒，RTF 1.61。
-- 结论：**GPU 推荐，CPU 也能跑通**；CosyVoice2-0.5B 模型约 3.8 GB，建议至少 16 GB 内存；GPU 建议 8 GB 以上显存。NVIDIA GPU 上短句约为 1.3–1.9× 实时率，长句会更稳定。
+- 结论：**GPU 推荐，CPU 也能跑通**；CosyVoice2-0.5B 模型约 3.8 GB，建议至少 16 GB 级内存；GPU 建议 8 GB 以上显存。NVIDIA GPU 上短句约为 1.3–1.9× 实时率，长句会更稳定。
 
 ## 4. 控制层与 Bridge 依赖
 

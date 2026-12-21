@@ -70,7 +70,7 @@ python -X utf8 demos\web\_1515_ZTTS_CosyVoice2_WebUI\serve_web_demo.py --port 80
 - 手机打不开：确认脚本输出的局域网 IP 正确、Windows 防火墙允许 Python 入站、手机与电脑在同一网段。
 - 默认端口 8092 是为了避开作者机器上其他服务占用的 8090；可自行改端口。
 
-## 实测（2026-12-22，TestHost-5，NVIDIA GPU）
+## 实测（2026-12-22，GPU 环境（CUDA），NVIDIA GPU）
 
 - `/api/health`：`ok=true`，`bridge_http=200`，`tts.ping` 返回 `pong=true`。
 - 首请求（含模型加载）：99.6 秒，生成 14.52 秒 WAV @ 24 kHz，synth 22.787 秒，RTF 1.569，file_bytes 1,394,000。

@@ -141,7 +141,7 @@ bash demos/web/_1515_ZTTS_CosyVoice2_WebUI/start_web_demo.sh
 - `scripts/setup_linux.sh --cuda` 使用 `cu124` PyTorch wheel，适合有 NVIDIA 显卡与对应驱动的 Linux 机器。
 - Linux 下 LingoFuse 需要对应平台的本地库（例如 `libLingoFuse.so` 等）才能启动 `ipc:tts` 服务与 Bridge；若暂时没有，可仅用 `bash scripts/run_selftest.sh` 验证模型推理链路。
 - Linux 上的 Pascal 编译未在本次交付中实测；`clients/pascal/` 源码不依赖 Delphi 专有特性，但启动管理器与 DLL 名面向 Windows。Linux 推荐先用 WebUI、文件批处理与 HTTP Bridge 验证。
-- 本次实测平台为 Windows x64（TestHost-5，独立 NVIDIA GPU）的 GPU 与 CPU；Linux 命令基于同一套依赖，实际 Linux 跑通情况请以本机输出为准。
+- 本次实测平台为 Windows x64（GPU 环境（CUDA），GPU 环境（CUDA））的 GPU 与 CPU；Linux 命令基于同一套依赖，实际 Linux 跑通情况请以本机输出为准。
 
 ## 7. 常见问题
 

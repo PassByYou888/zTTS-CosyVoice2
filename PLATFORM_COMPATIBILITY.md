@@ -9,7 +9,7 @@
 ## 已验证环境（L1）
 
 - **Windows x64 — 服务端**：Python 3.14.7 运行 `tts_lf_service.py --engines`、`--info`、`--selftest --engine cosyvoice2`；`--engines` 仅 1 个引擎 `cosyvoice2`（`python_ok=true`、`model_ok=true`）。
-- **Windows x64 — CosyVoice2 worker（GPU）**：Python 3.11.18 + torch 2.6.0+cu124 / torchaudio 2.6.0+cu124；独立 NVIDIA GPU（CUDA 12.6 驱动）；`device=cuda` 自检 `ok=true`，6.4 秒音频，synth 10.471 秒，RTF 1.636；`wall_ms` 82,133.7（含首次加载）。证据 `source-data/demo/selftest_gpu_20261222.json`。
+- **Windows x64 — CosyVoice2 worker（GPU）**：Python 3.11.18 + torch 2.6.0+cu124 / torchaudio 2.6.0+cu124；GPU 环境（CUDA，CUDA 12.6 驱动）；`device=cuda` 自检 `ok=true`，6.4 秒音频，synth 10.471 秒，RTF 1.636；`wall_ms` 82,133.7（含首次加载）。证据 `source-data/demo/selftest_gpu_20261222.json`。
 - **Windows x64 — CosyVoice2 worker（CPU）**：`device=cpu` 自检 `ok=true`，5.4 秒音频，synth 14.625 秒，RTF 2.708；证据 `source-data/demo/selftest_cpu_20261222.json`。
 - **Windows x64 — 自定义参考音频**：`ref_audio=assets/voices/default_zh_female.wav` + `ref_text=希望你以后能够做的比我还好呦。`，`ok=true`，4.56 秒音频，synth 8.468 秒，RTF 1.857，参考音频 3.48 秒，`wall_ms` 84.1 秒。
 - **Windows x64 — Pascal Demo（FPC 3.2.2）**：编译 exit 0；`_1514_ZTTS_CosyVoice2_CLI.exe --auto` 10/10 PASS，exit 0，覆盖服务拉起/附着、连接、`tts.info`、`tts.list_engines`、`tts.list_voices`、CosyVoice2 合成（RIFF/WAVE 校验）、未知引擎错误码、空文本错误码、worker ready、停止服务；合成 9.56 秒 WAV @ 24 kHz，synth 15.35 秒，RTF 1.61。证据 `source-data/demo/_1514_ZTTS_CosyVoice2_CLI_result.json` 与 `_run.log`。
