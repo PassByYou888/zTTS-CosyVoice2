@@ -8,7 +8,7 @@ zTTS-CosyVoice2 提供三个傻瓜化入口，都基于真实的 CosyVoice2-0.5B
 - 可执行文件：`demos/pascal/Binary/_1514_ZTTS_CosyVoice2_CLI.exe`（构建产物，不入 Git）
 - 用途：验证 LingoFuse 服务启动/附着、`tts.info`、`tts.list_engines`、`tts.list_voices`、`tts.synthesize`、错误码与 worker 就绪状态；一条 `--auto` 完成 10 项检查。
 - 链路：Pascal 客户端 → LingoFuse `ipc:tts`（App `TTS`）→ `tts_lf_service.py` → `workers/cosyvoice2.py` → CosyVoice2-0.5B → 24 kHz WAV。
-- 实测：10/10 PASS，合成 9.56 秒 WAV，synth 15.35 秒，RTF 1.61（2026-12-22，AIBASE5，Tesla P40）。
+- 实测：10/10 PASS，合成 9.56 秒 WAV，synth 15.35 秒，RTF 1.61（2026-12-22，TestHost-5，NVIDIA GPU）。
 - 证据：`source-data/demo/_1514_ZTTS_CosyVoice2_CLI_result.json`、`_run.log`、`pascal_cosyvoice2_demo.wav`。
 - 源码和运行说明：`demos/pascal/README.md`。
 

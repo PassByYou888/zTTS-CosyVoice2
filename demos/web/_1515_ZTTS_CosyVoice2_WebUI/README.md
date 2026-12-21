@@ -17,8 +17,8 @@
 
 ```powershell
 cd <仓库目录>
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'                 # 已有模型与 worker venv 的数据根
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'    # 控制进程 Python（需 flask、requests）
+$env:TTS_LAB_ROOT = '<tts-workspace>'                 # 已有模型与 worker venv 的数据根
+$env:TTS_LF_PYTHON = '<Python>\python.exe'    # 控制进程 Python（需 flask、requests）
 python -m pip install flask requests               # HTTP Bridge 所需依赖
 powershell -ExecutionPolicy Bypass -File demos\web\_1515_ZTTS_CosyVoice2_WebUI\start_web_demo.ps1
 ```
@@ -44,7 +44,7 @@ Linux 上启动 `ipc:tts` 服务需要对应平台的 LingoFuse 原生库；端�
 
 ```powershell
 # 终端 1：服务
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
 python -X utf8 tts_lf_service.py --endpoint ipc:tts
 
 # 终端 2：LingoFuse HTTP Bridge（300 秒超时）
@@ -70,7 +70,7 @@ python -X utf8 demos\web\_1515_ZTTS_CosyVoice2_WebUI\serve_web_demo.py --port 80
 - 手机打不开：确认脚本输出的局域网 IP 正确、Windows 防火墙允许 Python 入站、手机与电脑在同一网段。
 - 默认端口 8092 是为了避开作者机器上其他服务占用的 8090；可自行改端口。
 
-## 实测（2026-12-22，AIBASE5，Tesla P40）
+## 实测（2026-12-22，TestHost-5，NVIDIA GPU）
 
 - `/api/health`：`ok=true`，`bridge_http=200`，`tts.ping` 返回 `pong=true`。
 - 首请求（含模型加载）：99.6 秒，生成 14.52 秒 WAV @ 24 kHz，synth 22.787 秒，RTF 1.569，file_bytes 1,394,000。

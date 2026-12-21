@@ -31,7 +31,7 @@ zTTS-CosyVoice2 只暴露一个后端 `cosyvoice2`。所有调用都可以走 Li
 {
   "ok": true,
   "data": {
-    "audio_path": "D:\\TTS_Lab\\out\\tts_cosyvoice2_20261222_033247_001.wav",
+    "audio_path": "<tts-workspace>\out\tts_cosyvoice2_20261222_033247_001.wav",
     "duration_s": 6.4,
     "synth_s": 10.471,
     "synth_ms": 10471.2,

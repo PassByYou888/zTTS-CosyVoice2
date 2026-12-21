@@ -17,10 +17,10 @@
 
 ```powershell
 cd <仓库目录>
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
 python -X utf8 demos\file_batch\_1516_ZTTS_CosyVoice2_FileReader\text_file_demo.py `
   --file demos\file_batch\_1516_ZTTS_CosyVoice2_FileReader\sample_zh.txt `
-  --out-dir D:\TTS_Lab\out\file_demo_1516 `
+  --out-dir <tts-workspace>\out\file_demo_1516 `
   --title "zTTS-CosyVoice2 文件合成演示"
 ```
 
@@ -43,7 +43,7 @@ Linux 把续行符改成 `\`，Python 命令改为 `python3`。打开输出目�
 - `report.html`：带播放器与元数据的报告页（无外部依赖，可离线打开）。
 - `manifest.json`：源文件、模式、语音、每段音频路径/时长/耗时/RTF/大小与总耗时。
 
-## 实测（2026-12-22，AIBASE5，Tesla P40）
+## 实测（2026-12-22，TestHost-5，NVIDIA GPU）
 
 - `sample_zh.txt` 共 3 段：
   - 01：12.36 秒音频 / synth 18.204 秒 / RTF 1.473 / 1,186,640 B

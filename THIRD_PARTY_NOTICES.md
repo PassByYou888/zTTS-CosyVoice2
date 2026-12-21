@@ -6,7 +6,7 @@ zTTS-CosyVoice2 自有代码与文档（`tts_lf_service.py`、`src/ttslf/`、`cl
 
 - **CosyVoice 上游源码 `engines/CosyVoice/`（258 个运行文件）**：来源 https://github.com/FunAudioLLM/CosyVoice ，本地固定提交 `06becc8476ae40d1cb9afe8143e7311e650a301c`（2026-12-11）；Copyright 2024 Alibaba Group，Apache-2.0，许可证原文见 `LICENSES/CosyVoice-Apache-2.0.txt`。随仓副本去掉了 `.git`、`.github` 与全部 `*.md`，保留上游 `cosyvoice/`、`third_party/Matcha-TTS/`、`conf/` 等运行所需代码。
 - **Matcha-TTS `engines/CosyVoice/third_party/Matcha-TTS/`**：来源 https://github.com/shivammehta25/Matcha-TTS ，MIT，许可证原文见 `LICENSES/Matcha-TTS-MIT.txt`。
-- **LingoFuse Python 绑定 `vendor/lingofuse/`**：来源 LingoFuse 项目（作者 `X:\LingoFuse\py\lingofuse`），MIT（Copyright (c) 2026 老张），仅 Python 源码，未修改。许可证原文见 `LICENSES/lingofuse-MIT.txt`。
+- **LingoFuse Python 绑定 `vendor/lingofuse/`**：来源 LingoFuse 项目（作者 `<lingofuse-root>\py\lingofuse`），MIT（Copyright (c) 2026 老张），仅 Python 源码，未修改。许可证原文见 `LICENSES/lingofuse-MIT.txt`。
 - **Pascal 侧 LingoFuse 绑定 `clients/pascal/lingofuse_import.pas`、`lingofuse_helper.pas`**：同上，MIT。
 - **Pascal 客户端与 Demo 单元 `clients/pascal/TTS.*.pas` 与 `demos/pascal/_1514_ZTTS_CosyVoice2_CLI/ztTTS_CosyVoice2_demo_cli.lpr`**：来自本项目的 TTS-LF / TTSPascal_Demo（Apache-2.0，作者），已改编为单后端 CosyVoice2（10 项单引擎检查，Demo 编号 1514），并把服务启动超时调整为 300 秒以适配首次模型加载。
 

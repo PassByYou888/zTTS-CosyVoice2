@@ -7,9 +7,9 @@
 ```powershell
 cd <仓库目录>
 python -m pip install flask requests
-powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source X:\LingoFuse\Binary
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <lingofuse-root>\Binary
+$env:TTS_LAB_ROOT = '<tts-workspace>'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 python -X utf8 tts_lf_service.py --engines
 powershell -ExecutionPolicy Bypass -File demos\web\_1515_ZTTS_CosyVoice2_WebUI\start_web_demo.ps1
 ```
@@ -27,7 +27,7 @@ powershell -ExecutionPolicy Bypass -File demos\web\_1515_ZTTS_CosyVoice2_WebUI\s
 控制层只需要 Python 3.10+（实测 3.14.7），不需要 PyTorch：
 
 ```powershell
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
 python -X utf8 tts_lf_service.py --info
 python -X utf8 tts_lf_service.py --engines
 python -X utf8 tts_lf_service.py --selftest --engine cosyvoice2 --text "你好，这是 zTTS-CosyVoice2 的自检。"
@@ -44,7 +44,7 @@ python -X utf8 tts_lf_service.py --endpoint ipc:tts
 powershell -ExecutionPolicy Bypass -File scripts\start_service.ps1
 ```
 
-`start_service.ps1` 会依次寻找 `D:\TTS_Lab\models\cosyvoice2` 与 `<仓库>\data\models\cosyvoice2` 作为默认 `TTS_LAB_ROOT`，并设置 `PYTHONPATH`。
+`start_service.ps1` 会依次寻找 `<tts-workspace>\models\cosyvoice2` 与 `<仓库>\data\models\cosyvoice2` 作为默认 `TTS_LAB_ROOT`，并设置 `PYTHONPATH`。
 
 ## 2. LingoFuse HTTP Bridge（WebUI / 文件批处理需要）
 
@@ -58,8 +58,8 @@ Bridge 把 `POST /TTS/tts.synthesize` 转发到 App `TTS`（`ipc:tts`）。`--ti
 ## 3. WebUI / 手机网页 Demo（1515）
 
 ```powershell
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 powershell -ExecutionPolicy Bypass -File demos\web\_1515_ZTTS_CosyVoice2_WebUI\start_web_demo.ps1
 ```
 
@@ -83,7 +83,7 @@ powershell -ExecutionPolicy Bypass -File demos\web\_1515_ZTTS_CosyVoice2_WebUI\s
 ```powershell
 python -X utf8 demos\file_batch\_1516_ZTTS_CosyVoice2_FileReader\text_file_demo.py `
   --file demos\file_batch\_1516_ZTTS_CosyVoice2_FileReader\sample_zh.txt `
-  --out-dir D:\TTS_Lab\out\file_demo_1516 `
+  --out-dir <tts-workspace>\out\file_demo_1516 `
   --title "zTTS-CosyVoice2 文件合成演示"
 ```
 
@@ -96,14 +96,14 @@ python -X utf8 demos\file_batch\_1516_ZTTS_CosyVoice2_FileReader\text_file_demo.
 四个运行时文件不随 Git 分发：`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`。
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source X:\LingoFuse\Binary
+powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <lingofuse-root>\Binary
 ```
 
 脚本支持 `-Source`、`$env:LF_RUNTIME_DIR`、仓库上级 `LingoFuse\Binary` 等来源；也可以手动放入 `deploy\`。
 
 ### 5.2 编译
 
-需要 FPC 3.2.2（实测路径 `C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe`）、Z 系核心 Pascal 单元与 LingoFuse Pascal 绑定（脚本会自动查找 `X:\` 与 `C:\zc\rootlink`）：
+需要 FPC 3.2.2（实测路径 `<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe`）、Z 系核心 Pascal 单元与 LingoFuse Pascal 绑定（脚本会自动查找 `<core-lib>` 与 `<workspace>\rootlink`）：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
@@ -114,8 +114,8 @@ powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 ### 5.3 运行
 
 ```powershell
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 .\demos\pascal\Binary\_1514_ZTTS_CosyVoice2_CLI.exe --auto
 .\demos\pascal\Binary\_1514_ZTTS_CosyVoice2_CLI.exe --synth --engine=cosyvoice2 --text="你好，世界"
 ```
@@ -141,7 +141,7 @@ bash demos/web/_1515_ZTTS_CosyVoice2_WebUI/start_web_demo.sh
 - `scripts/setup_linux.sh --cuda` 使用 `cu124` PyTorch wheel，适合有 NVIDIA 显卡与对应驱动的 Linux 机器。
 - Linux 下 LingoFuse 需要对应平台的本地库（例如 `libLingoFuse.so` 等）才能启动 `ipc:tts` 服务与 Bridge；若暂时没有，可仅用 `bash scripts/run_selftest.sh` 验证模型推理链路。
 - Linux 上的 Pascal 编译未在本次交付中实测；`clients/pascal/` 源码不依赖 Delphi 专有特性，但启动管理器与 DLL 名面向 Windows。Linux 推荐先用 WebUI、文件批处理与 HTTP Bridge 验证。
-- 本次实测平台为 Windows x64（AIBASE5，Tesla P40 24GB）的 GPU 与 CPU；Linux 命令基于同一套依赖，实际 Linux 跑通情况请以本机输出为准。
+- 本次实测平台为 Windows x64（TestHost-5，独立 NVIDIA GPU）的 GPU 与 CPU；Linux 命令基于同一套依赖，实际 Linux 跑通情况请以本机输出为准。
 
 ## 7. 常见问题
 
@@ -151,4 +151,4 @@ bash demos/web/_1515_ZTTS_CosyVoice2_WebUI/start_web_demo.sh
 - **`ipc:tts` 被占用或服务启动失败**：关掉先前运行的其他 TTS 服务（包括旧的 TTS-LF 多引擎服务）；`ipc:tts` 同一时间只能被一个服务实例占用。
 - **手机打不开 WebUI**：确认手机与电脑同一网段、Windows 防火墙允许 Python 入站、脚本打印的局域网 IP 正确。
 - **Pascal `--auto` 超时或返回旧引擎数据**：通常是旧的 `tts_lf_service.py` 占用 `ipc:tts`。先停止旧进程，再运行 `--auto`。
-- **CPU 比 GPU 慢**：实测 CPU RTF 约 2.7，P40 GPU RTF 约 1.3–1.9；有 CUDA 时就设 `device=cuda` 或 `auto`。
+- **CPU 比 GPU 慢**：实测 CPU RTF 约 2.7，NVIDIA GPU GPU RTF 约 1.3–1.9；有 CUDA 时就设 `device=cuda` 或 `auto`。

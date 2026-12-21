@@ -33,11 +33,11 @@ zTTS-CosyVoice2 只需要 **一个模型：CosyVoice2-0.5B**（阿里 FunAudioLL
 
 ## 3. 下载命令
 
-在仓库根目录执行（`TTS_LAB_ROOT` 默认是 `<仓库>/data`，可改为 `D:\TTS_Lab` 或 `/opt/TTS_Lab`）：
+在仓库根目录执行（`TTS_LAB_ROOT` 默认是 `<仓库>/data`，可改为 `<tts-workspace>` 或 `/opt/TTS_Lab`）：
 
 ```powershell
 # Windows
-$env:TTS_LAB_ROOT = 'D:\TTS_Lab'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
 python scripts\download_models.py --hash --model cosyvoice2
 python scripts\download_models.py --check --hash --model cosyvoice2
 ```
@@ -58,7 +58,7 @@ python3 scripts/download_models.py --check --hash --model cosyvoice2
 本次交付实测：
 
 - `--check --hash`：`模型完整 1 / 1，缺失文件 0，异常文件 0`（日志 `source-data/demo/model_check.log`）。
-- 下载器端到端抽样：先用一个仅含 2 个小文件的临时清单，从 `PassByYou888/tts-lf-cosyvoice2` 成功下载 242 B 与 659 B 并校验，日志 `source-data/demo/download_test.log`；随后对 `D:\TTS_Lab` 全量校验 12 个文件全部通过。
+- 下载器端到端抽样：先用一个仅含 2 个小文件的临时清单，从 `PassByYou888/tts-lf-cosyvoice2` 成功下载 242 B 与 659 B 并校验，日志 `source-data/demo/download_test.log`；随后对 `<tts-workspace>` 全量校验 12 个文件全部通过。
 
 ## 4. 目录结构
 
