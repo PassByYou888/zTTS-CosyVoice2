@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "data": {
+    "audio_path": "D:\\TTS_Lab\\out\\cpu_test\\tts_cosyvoice2_20261222_033115_001.wav",
+    "duration_s": 5.4,
+    "synth_s": 14.625,
+    "synth_ms": 14625.4,
+    "rtf": 2.708,
+    "sample_rate": 24000,
+    "device": "cpu",
+    "voice": "default_zh_female",
+    "custom_reference": false,
+    "custom_reference_seconds": 0.0,
+    "file_bytes": 518480,
+    "engine": "cosyvoice2",
+    "speed": 1.0,
+    "text_chars": 31,
+    "wall_ms": 82142.0
+  }
+}

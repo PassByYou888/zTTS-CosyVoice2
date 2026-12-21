@@ -1,0 +1,39 @@
+{
+  "project": "zTTS-CosyVoice2",
+  "generated_at": "2026-12-22T03:31:07",
+  "source": "真实运行 zTTS-CosyVoice2 服务（LingoFuse HTTP Bridge + CosyVoice2-0.5B on AIBASE5 Tesla P40 CUDA）后由 Edge headless 截图，png2jpg q50 转 JPG，校验 JPEG 魔数与尺寸一致后删除 PNG。",
+  "screenshots": [
+    {
+      "file": "1514_pascal_cli.jpg",
+      "width": 1280,
+      "height": 590,
+      "bytes": 53390,
+      "sha256": "06a24e14be993372d3df863643d86980a8ebfda43bcc35ba54297e295080b5d8",
+      "description": "Pascal CLI 1514 --auto 10/10 PASS 实测输出（终端样式）"
+    },
+    {
+      "file": "1515_webui_desktop.jpg",
+      "width": 1440,
+      "height": 900,
+      "bytes": 77706,
+      "sha256": "b6d02b1145ed201c7493138155d88a8aabe5ccad2a83b83da2c70afa550ae197",
+      "description": "WebUI 1515 桌面端真实合成结果、播放器与元数据"
+    },
+    {
+      "file": "1515_webui_mobile.jpg",
+      "width": 500,
+      "height": 1900,
+      "bytes": 70652,
+      "sha256": "cbb1943becc1f22973ae33dc5d34b28e92f876693f3d0e732d24b338f68380d1",
+      "description": "WebUI 1515 窄屏/手机端完整页面真实合成结果"
+    },
+    {
+      "file": "1516_file_batch.jpg",
+      "width": 1280,
+      "height": 900,
+      "bytes": 64190,
+      "sha256": "7bda0e4416d6db4296168a4a123a99015a5880a38d3fa3cdd1c60f0d62092208",
+      "description": "文件批处理 1516 report.html，3 段音频与播放器"
+    }
+  ]
+}
