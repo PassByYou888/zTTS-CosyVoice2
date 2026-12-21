@@ -1,0 +1,56 @@
+{
+  "app": "TTS",
+  "endpoint": "ipc:tts",
+  "out_dir": "${TTS_LAB_ROOT}/out",
+  "log_dir": "logs",
+  "default_engine": "cosyvoice2",
+  "max_text_chars": 2000,
+  "worker_start_timeout_s": 420,
+  "worker_call_timeout_s": 600,
+  "engines": {
+    "cosyvoice2": {
+      "title": "CosyVoice2-0.5B（阿里 FunAudioLLM，零样本语音克隆）— zTTS-CosyVoice2 独立版",
+      "upstream": "https://github.com/FunAudioLLM/CosyVoice",
+      "license": "Apache-2.0",
+      "adapter": "cosyvoice2",
+      "enabled": true,
+      "python": "${TTS_LAB_ROOT}/envs/cosyvoice/Scripts/python.exe",
+      "repo_dir": "${REPO_ROOT}/engines/CosyVoice",
+      "model_dir": "${TTS_LAB_ROOT}/models/cosyvoice2",
+      "default_prompt_wav": "${REPO_ROOT}/assets/voices/default_zh_female.wav",
+      "default_prompt_text": "希望你以后能够做的比我还好呦。",
+      "text_frontend": "none",
+      "required_files": [
+        "llm.pt",
+        "flow.pt",
+        "hift.pt",
+        "speech_tokenizer_v2.onnx",
+        "campplus.onnx",
+        "cosyvoice2.yaml",
+        "CosyVoice-BlankEN/config.json",
+        "CosyVoice-BlankEN/model.safetensors",
+        "CosyVoice-BlankEN/tokenizer_config.json",
+        "CosyVoice-BlankEN/vocab.json",
+        "CosyVoice-BlankEN/merges.txt"
+      ],
+      "language": "zh",
+      "languages": [
+        "zh",
+        "en",
+        "yue",
+        "ja",
+        "ko"
+      ],
+      "device": "auto",
+      "fp16": false,
+      "default_voice": "default_zh_female",
+      "voices": [
+        {
+          "id": "default_zh_female",
+          "name": "默认女声（内置参考音频，直接输入文字即可）"
+        }
+      ],
+      "notes": "24 kHz；默认内置参考音色，无需录音即可合成；支持自定义参考音频与参考文本（高级）；GPU 推荐，CPU 可运行但较慢"
+    }
+  }
+}
