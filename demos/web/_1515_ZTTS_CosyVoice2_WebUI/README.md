@@ -1,78 +1,77 @@
-# 1515 — zTTS-CosyVoice2 响应式 WebUI / 手机网页 Demo
+# 1515 - zTTS-CosyVoice2 Responsive WebUI / Mobile Web Demo
 
-## 用途
+## Purpose
 
-桌面浏览器与手机浏览器打开同一页，输入文字，经 **LingoFuse HTTP Bridge**（`POST /TTS/tts.synthesize`）调用本地 `TTS` 应用（`ipc:tts`）合成 CosyVoice2 中文语音。页面已内置默认女声 `default_zh_female`，不用录音、不用配置参考音色；生成后显示播放器、时长、合成耗时、RTF、文件大小与下载按钮。
+Desktop and mobile browsers open the same page, type text, and synthesize CosyVoice2 speech through the **LingoFuse HTTP Bridge** (`POST /TTS/tts.synthesize`) calling the local `TTS` app (`ipc:tts`). The page includes the built-in default voice `default_zh_female`, so no recording or reference-voice configuration is needed. After synthesis it shows an audio player, duration, synthesis time, RTF, file size, and a download button.
 
-桌面效果见 `../../screenshots/1515_webui_desktop.jpg`，窄屏/手机效果见 `../../screenshots/1515_webui_mobile.jpg`。
+Desktop rendering: `../../screenshots/1515_webui_desktop.jpg`; narrow/mobile rendering: `../../screenshots/1515_webui_mobile.jpg`.
 
-## 文件
+## Files
 
-- `index.html`：单页 UI（内联 CSS/JS，无外部 CDN 依赖），含示例文案、内置默认女声、语速 0.5–2.0、三步引导与首次加载 1–2 分钟提示；查询参数 `?autosynth=1&autotext=...` 可自动合成用于截图/测试。
-- `serve_web_demo.py`：Python 标准库 HTTP 服务器（默认 `0.0.0.0:8092`），提供 `/`、`/api/health`、`POST /api/synthesize`、`GET /audio/<wav>`（支持 Range）。
-- `start_web_demo.ps1`：Windows 一键启动 `tts_lf_service.py` + `vendor\lingofuse\bridge.py` + `serve_web_demo.py`；打印本机与局域网 URL；`-Stop` 停止由本仓库启动的三个进程。
-- `start_web_demo.sh`：Linux/macOS 等价启动脚本；`--stop` 停止。
+- `index.html`: single-page UI (inline CSS/JS, no external CDN dependencies), including sample text, built-in default voice, speed 0.5-2.0, a three-step guide, and a note that the first load takes 1-2 minutes; query parameters `?autosynth=1&autotext=...` can trigger automatic synthesis for screenshots/tests.
+- `serve_web_demo.py`: Python standard-library HTTP server (default `0.0.0.0:8092`) providing `/`, `/api/health`, `POST /api/synthesize`, and `GET /audio/<wav>` (Range supported).
+- `start_web_demo.ps1`: Windows one-click launcher for `tts_lf_service.py` + `vendor\lingofuse\bridge.py` + `serve_web_demo.py`; prints local and LAN URLs; `-Stop` stops the three processes started from this repository.
+- `start_web_demo.sh`: Linux/macOS equivalent launcher; `--stop` stops them.
 
-## 启动（Windows）
+## Start (Windows)
 
 ```powershell
-cd <仓库目录>
-$env:TTS_LAB_ROOT = '<tts-workspace>'                 # 已有模型与 worker venv 的数据根
-$env:TTS_LF_PYTHON = '<Python>\python.exe'    # 控制进程 Python（需 flask、requests）
-python -m pip install flask requests               # HTTP Bridge 所需依赖
+cd <repository>
+$env:TTS_LAB_ROOT = '<data-root>'          # data root containing the model and worker venv
+$env:TTS_LF_PYTHON = '<Python>\python.exe' # control Python (needs flask and requests)
+python -m pip install flask requests        # HTTP Bridge dependencies
 powershell -ExecutionPolicy Bypass -File demos\web\_1515_ZTTS_CosyVoice2_WebUI\start_web_demo.ps1
 ```
 
-- 电脑访问：`http://127.0.0.1:8092/`。
-- 手机访问：手机和电脑连接同一局域网，在手机浏览器输入脚本输出的 `http://<电脑局域网IP>:8092/`。
-- 修改端口：`start_web_demo.ps1 -WebPort 8093 -BridgePort 8082`（脚本内的代理地址自动跟随 `-BridgePort`）。
-- 停止：同一条命令末尾加 `-Stop`。
+- PC access: `http://127.0.0.1:8092/`.
+- Phone access: connect the phone and PC to the same LAN and open the `http://<PC-LAN-IP>:8092/` address printed by the script.
+- Change ports: `start_web_demo.ps1 -WebPort 8093 -BridgePort 8082` (the proxy address follows `-BridgePort` automatically).
+- Stop: append `-Stop` to the same command.
 
-## 启动（Linux）
+## Start (Linux)
 
 ```bash
 export TTS_LAB_ROOT="$HOME/TTS_Lab"
 python3 -m pip install flask requests
 bash demos/web/_1515_ZTTS_CosyVoice2_WebUI/start_web_demo.sh
-# 停止
+# Stop
 bash demos/web/_1515_ZTTS_CosyVoice2_WebUI/start_web_demo.sh --stop
 ```
 
-Linux 上启动 `ipc:tts` 服务需要对应平台的 LingoFuse 原生库；端口可用 `BRIDGE_PORT` / `WEB_PORT` 环境变量修改。
+Starting the `ipc:tts` service on Linux requires the matching LingoFuse native library; use `BRIDGE_PORT` / `WEB_PORT` environment variables to change ports.
 
-## 手动启动（不用脚本，Windows 示例）
+## Manual startup (without scripts, Windows example)
 
 ```powershell
-# 终端 1：服务
-$env:TTS_LAB_ROOT = '<tts-workspace>'
+# Terminal 1: service
+$env:TTS_LAB_ROOT = '<data-root>'
 python -X utf8 tts_lf_service.py --endpoint ipc:tts
 
-# 终端 2：LingoFuse HTTP Bridge（300 秒超时）
+# Terminal 2: LingoFuse HTTP Bridge (300-second timeout)
 python -X utf8 vendor\lingofuse\bridge.py --endpoint ipc:tts --app TTS --port 8081 --timeout 300000 --no-precheck
 
-# 终端 3：Web 服务器
+# Terminal 3: web server
 python -X utf8 demos\web\_1515_ZTTS_CosyVoice2_WebUI\serve_web_demo.py --port 8092 --bridge http://127.0.0.1:8081
 ```
 
-## HTTP 接口链路
+## HTTP request flow
 
-1. 浏览器 `POST /api/synthesize`，请求体 `{"text":"...","voice":"default_zh_female","speed":1.0}`。
-2. `serve_web_demo.py` 把请求转发为 LingoFuse HTTP Bridge 的 `POST http://127.0.0.1:8081/TTS/tts.synthesize`，请求体 `{"text":"...","engine":"cosyvoice2","voice":"default_zh_female","speed":1.0}`。
-3. Bridge 转成 LingoFuse Call 发给 App `TTS`（`ipc:tts`），worker 合成 24 kHz WAV 并返回 `audio_path`。
-4. 代理把 WAV 文件名映射为同源 `/audio/<name>`，浏览器直接播放/下载，避免暴露本地路径与跨域问题。
+1. Browser sends `POST /api/synthesize` with body `{"text":"...","voice":"default_zh_female","speed":1.0}`.
+2. `serve_web_demo.py` forwards it to LingoFuse HTTP Bridge `POST http://127.0.0.1:8081/TTS/tts.synthesize` with body `{"text":"...","engine":"cosyvoice2","voice":"default_zh_female","speed":1.0}`.
+3. The Bridge converts it into a LingoFuse Call to App `TTS` (`ipc:tts`); the worker synthesizes a 24 kHz WAV and returns `audio_path`.
+4. The proxy maps the WAV filename to same-origin `/audio/<name>`, so the browser can play and download directly without exposing local paths or causing cross-origin issues.
 
-## 依赖与排错
+## Dependencies and troubleshooting
 
-- 服务本身：见根 `docs/DEPENDENCIES.md`（控制进程 Python 3.10+，worker Python 3.11 + torch 2.6.0 + `requirements/engine-cosyvoice2-py311.txt`）。
-- HTTP Bridge：控制进程 Python 需 `flask` 与 `requests`（实测 Flask 3.1.3、requests 2.34.2）。
-- 页面显示 Bridge 未连接：确认 `bridge.py` 已启动且 8081 端口可访问，`/api/health` 返回 `ok: true`。
-- 合成失败 `BRIDGE_UNREACHABLE` 或超时：确认 `tts_lf_service.py` 已启动、`TTS_LAB_ROOT` 与 `config/service.json` 中 worker Python/模型路径正确；首次加载模型约 80–100 秒，Bridge 超时已设为 300 秒。
-- 手机打不开：确认脚本输出的局域网 IP 正确、Windows 防火墙允许 Python 入站、手机与电脑在同一网段。
-- 默认端口 8092 是为了避开作者机器上其他服务占用的 8090；可自行改端口。
+- Service dependencies: see root `docs/DEPENDENCIES.md` (control process Python 3.10+, worker Python 3.11 + torch 2.6.0 + `requirements/engine-cosyvoice2-py311.txt`).
+- HTTP Bridge: control-process Python needs `flask` and `requests` (tested with Flask 3.1.3 and requests 2.34.2).
+- Page reports Bridge not connected: confirm `bridge.py` is running and port 8081 is reachable; `/api/health` should return `ok: true`.
+- Synthesis fails with `BRIDGE_UNREACHABLE` or times out: confirm `tts_lf_service.py` is running and `TTS_LAB_ROOT` and the worker Python/model paths in `config/service.json` are correct; the first model load takes about 80-100 seconds, and the Bridge timeout is set to 300 seconds.
+- Phone cannot open the page: confirm the LAN IP printed by the script is correct, Windows Firewall allows inbound Python connections, and the phone and PC are on the same network segment.
+- The default port 8092 avoids conflicts with services on port 8090; you can change it as needed.
 
-## 实测（2026-12-22，GPU 环境（CUDA），NVIDIA GPU）
+## Verification (Windows x64)
 
-- `/api/health`：`ok=true`，`bridge_http=200`，`tts.ping` 返回 `pong=true`。
-- 首请求（含模型加载）：99.6 秒，生成 14.52 秒 WAV @ 24 kHz，synth 22.787 秒，RTF 1.569，file_bytes 1,394,000。
-- 暖机后：生成 14.72 秒 WAV，synth 19.81 秒，RTF 1.346，file_bytes 1,413,200，HTTP 20.19 秒。
-- 截图对应桌面/手机真实合成结果；截图文件 `demos/screenshots/1515_webui_desktop.jpg` 与 `1515_webui_mobile.jpg`，元数据见 `source-data/demo/screenshots_manifest.json`。
+- `/api/health`: `ok=true`, `bridge_http=200`, `tts.ping` returns `pong=true`.
+- Real synthesis: 24 kHz WAV output, with metrics and final verification recorded in `source-data/demo/webui_final_test.json`.
+- The desktop and mobile screenshots correspond to real synthesis results; screenshot files `demos/screenshots/1515_webui_desktop.jpg` and `1515_webui_mobile.jpg`; metadata in `source-data/demo/screenshots_manifest.json`.

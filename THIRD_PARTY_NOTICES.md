@@ -1,35 +1,35 @@
-# Third-Party Notices / 第三方许可与归属
+# Third-Party Notices
 
-zTTS-CosyVoice2 自有代码与文档（`tts_lf_service.py`、`src/ttslf/`、`clients/pascal/` 的 `TTS.*.pas` 与 Demo、`scripts/`、`docs/`）以 Apache-2.0 发布，见根目录 `LICENSE`。本项目沿用 TTS-LF 0.1.0 单后端运行骨架，并把 `TTSPascal_Demo` 改编为 CosyVoice2 单后端版本。
+Project-owned code and documentation in zTTS-CosyVoice2 (`tts_lf_service.py`, `src/ttslf/`, the `TTS.*.pas` client units and demos under `clients/pascal/`, `scripts/`, `docs/`) are released under Apache-2.0; see `LICENSE` in the repository root. The project inherits the single-backend runtime skeleton of TTS-LF 0.1.0 and adapts `TTSPascal_Demo` into a single-backend CosyVoice2 edition.
 
-## 1. 随仓库包含的第三方源码
+## 1. Third-party source included in the repository
 
-- **CosyVoice 上游源码 `engines/CosyVoice/`（258 个运行文件）**：来源 https://github.com/FunAudioLLM/CosyVoice ，本地固定提交 `06becc8476ae40d1cb9afe8143e7311e650a301c`（2026-12-11）；Copyright 2024 Alibaba Group，Apache-2.0，许可证原文见 `LICENSES/CosyVoice-Apache-2.0.txt`。随仓副本去掉了 `.git`、`.github` 与全部 `*.md`，保留上游 `cosyvoice/`、`third_party/Matcha-TTS/`、`conf/` 等运行所需代码。
-- **Matcha-TTS `engines/CosyVoice/third_party/Matcha-TTS/`**：来源 https://github.com/shivammehta25/Matcha-TTS ，MIT，许可证原文见 `LICENSES/Matcha-TTS-MIT.txt`。
-- **LingoFuse Python 绑定 `vendor/lingofuse/`**：来源 LingoFuse 项目（作者 `<lingofuse-root>\py\lingofuse`），MIT（Copyright (c) 2026 老张），仅 Python 源码，未修改。许可证原文见 `LICENSES/lingofuse-MIT.txt`。
-- **Pascal 侧 LingoFuse 绑定 `clients/pascal/lingofuse_import.pas`、`lingofuse_helper.pas`**：同上，MIT。
-- **Pascal 客户端与 Demo 单元 `clients/pascal/TTS.*.pas` 与 `demos/pascal/_1514_ZTTS_CosyVoice2_CLI/ztTTS_CosyVoice2_demo_cli.lpr`**：来自本项目的 TTS-LF / TTSPascal_Demo（Apache-2.0，作者），已改编为单后端 CosyVoice2（10 项单引擎检查，Demo 编号 1514），并把服务启动超时调整为 300 秒以适配首次模型加载。
+- **CosyVoice upstream source `engines/CosyVoice/` (258 runtime files):** source https://github.com/FunAudioLLM/CosyVoice, pinned commit `06becc8476ae40d1cb9afe8143e7311e650a301c` (2026-12-11); Copyright 2024 Alibaba Group, Apache-2.0; license text in `LICENSES/CosyVoice-Apache-2.0.txt`. The vendored copy excludes `.git`, `.github`, and all upstream Markdown files, while keeping the upstream `cosyvoice/`, `third_party/Matcha-TTS/`, `conf/`, and other runtime code.
+- **Matcha-TTS `engines/CosyVoice/third_party/Matcha-TTS/`:** source https://github.com/shivammehta25/Matcha-TTS, MIT; license text in `LICENSES/Matcha-TTS-MIT.txt`.
+- **LingoFuse Python binding `vendor/lingofuse/`:** from the LingoFuse project, MIT (Copyright 2026 the LingoFuse authors), Python source only, unmodified; license text in `LICENSES/lingofuse-MIT.txt`.
+- **Pascal-side LingoFuse bindings `clients/pascal/lingofuse_import.pas` and `lingofuse_helper.pas`:** same MIT license.
+- **Pascal client and demo units `clients/pascal/TTS.*.pas` and `demos/pascal/_1514_ZTTS_CosyVoice2_CLI/ztTTS_CosyVoice2_demo_cli.lpr`:** adapted from this project's TTS-LF / TTSPascal_Demo (Apache-2.0) into a single-backend CosyVoice2 demo (10 single-engine checks, demo ID 1514), with the service startup timeout raised to 300 seconds for the first model load.
 
-### 对上游源码的本地补丁
+### Local patches to upstream source
 
-1. `engines/CosyVoice/cosyvoice/cli/frontend.py`：支持环境变量 `COSYVOICE_TEXT_FRONTEND=none` 跳过 `ttsfrd` / `wetext` 文本前端，避免离线环境联网下载依赖；默认仍遵循 `config/service.json` 的 `text_frontend` 字段。
-2. 同文件：检测 ONNX Runtime 的 `CUDAExecutionProvider` 是否真正可用，只有可用时才请求 CUDA，否则自动回退 CPU，避免没有 GPU ONNX 运行时直接崩溃。
+1. `engines/CosyVoice/cosyvoice/cli/frontend.py`: supports the environment variable `COSYVOICE_TEXT_FRONTEND=none` to skip the `ttsfrd` / `wetext` text frontend and avoid downloading dependencies in offline environments; by default it still follows the `text_frontend` field in `config/service.json`.
+2. Same file: checks whether ONNX Runtime's `CUDAExecutionProvider` is actually usable and requests CUDA only when available, otherwise falling back to CPU to avoid crashing when GPU ONNX Runtime is unavailable.
 
-## 2. 不随仓库分发的二进制与模型
+## 2. Binaries and models not distributed in the repository
 
-- **LingoFuse 原生运行时**：`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`；由 `scripts/fetch_runtime.ps1` 从本机 LingoFuse 发行目录复制到 `deploy/`，不进入 Git。LingoFuse 为 MIT；mimalloc 为 MIT（https://github.com/microsoft/mimalloc ）。
-- **CosyVoice2-0.5B 模型**：上游 `FunAudioLLM/CosyVoice2-0.5B`（HuggingFace：https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B ；ModelScope：https://www.modelscope.cn/models/iic/CosyVoice2-0.5B ），Apache-2.0。本仓库 `config/models.json` 记录 12 个运行文件与 SHA256（约 3.8 GB），权重不入 Git。
-- **默认下载源**：独立 ModelScope 仓库 `PassByYou888/tts-lf-cosyvoice2`（https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice2 ），仅作国内镜像收集，不主张对第三方模型权重的新增版权；再次分发须保留上游 Apache-2.0 许可与归属。
-- **默认内置参考音频 `assets/voices/default_zh_female.wav`**：复制自 CosyVoice 上游 `asset/zero_shot_prompt.wav`，随上游 Apache-2.0 许可使用；提示文本为“希望你以后能够做的比我还好呦。”。
-- **模型下载器**：`download_models.py` 与 `scripts/download_models.py` 仅用 Python 标准库，优先使用 `config/models.json` 中的自有 ModelScope 来源，也支持切换到上游 `iic/CosyVoice2-0.5B` 或 HuggingFace 来源。
+- **LingoFuse native runtime:** `LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll`, `mimalloc-redirect.dll`; copied from a local LingoFuse release directory into `deploy/` by `scripts/fetch_runtime.ps1` and not committed to Git. LingoFuse is MIT; mimalloc is MIT (https://github.com/microsoft/mimalloc).
+- **CosyVoice2-0.5B model:** upstream `FunAudioLLM/CosyVoice2-0.5B` (HuggingFace: https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B ; ModelScope: https://www.modelscope.cn/models/iic/CosyVoice2-0.5B), Apache-2.0. `config/models.json` records the 12 runtime files and SHA256 values (about 3.8 GiB); weights are not committed to Git.
+- **Default download source:** dedicated ModelScope repository `PassByYou888/tts-lf-cosyvoice2` (https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice2), provided only as a mirror; it claims no additional copyright over the third-party weights, and redistribution must preserve the upstream Apache-2.0 license and attribution.
+- **Bundled default reference audio `assets/voices/default_zh_female.wav`:** copied from the CosyVoice upstream `asset/zero_shot_prompt.wav` under the upstream Apache-2.0 license; the matching reference transcript is stored in `config/service.json` as runtime data so the model receives the exact transcript of the reference audio.
+- **Model downloader:** `download_models.py` and `scripts/download_models.py` use only the Python standard library, prefer the dedicated ModelScope source in `config/models.json`, and also support switching to upstream `iic/CosyVoice2-0.5B` or HuggingFace sources.
 
-## 3. 第三方运行依赖（未随仓库分发）
+## 3. Third-party runtime dependencies (not distributed in the repository)
 
-- PyTorch 2.6.0 / torchaudio 2.6.0（BSD-3-Clause，https://github.com/pytorch/pytorch ）；其余 Python 依赖完整列表见 `requirements/engine-cosyvoice2-py311.txt`，包括 transformers 4.51.3（Apache-2.0）、diffusers 0.29.0（Apache-2.0）、conformer 0.3.2（MIT）、HyperPyYAML 1.2.3（MIT）、librosa 0.10.2（ISC）、soundfile 0.12.1（BSD-3-Clause）、onnxruntime 1.18.0（MIT）、modelscope（Apache-2.0）等。
-- Python、Lazarus/FPC、Z 系核心库各自遵循其上游许可；本仓库不随 Git 分发 Z 系源码、FPC 编译器与 LingoFuse 原生运行库。
-- PowerShell 脚本用于 Windows 下复制运行时、编译与启动 Demo；Linux 脚本见 `scripts/*.sh`。
+- PyTorch 2.6.0 / torchaudio 2.6.0 (BSD-3-Clause, https://github.com/pytorch/pytorch); the complete Python dependency list is in `requirements/engine-cosyvoice2-py311.txt`, including transformers 4.51.3 (Apache-2.0), diffusers 0.29.0 (Apache-2.0), conformer 0.3.2 (MIT), HyperPyYAML 1.2.3 (MIT), librosa 0.10.2 (ISC), soundfile 0.12.1 (BSD-3-Clause), onnxruntime 1.18.0 (MIT), modelscope (Apache-2.0), and others.
+- Python, Lazarus/FPC, and Z core libraries follow their respective upstream licenses; this repository does not distribute Z core source, the FPC compiler, or the LingoFuse native runtime in Git.
+- PowerShell scripts are used on Windows for runtime staging, builds, and demo startup; Linux scripts are under `scripts/*.sh`.
 
-## 4. 使用与再分发注意
+## 4. Usage and redistribution notes
 
-- 若把本仓库、模型或镜像用于商业产品，请自行核对 CosyVoice 上游 Apache-2.0、Matcha-TTS MIT、PyTorch BSD-3-Clause 以及其他依赖的许可义务。
-- 本仓库不内置任何真实人物声音克隆素材；`ref_audio` 高级接口仅提供参考音频路径与参考文本，使用者应确保拥有音频授权并遵守所在地关于深度合成与声音克隆的法规。
+- If this repository, model, or mirror is used in a commercial product, verify the license obligations of CosyVoice upstream Apache-2.0, Matcha-TTS MIT, PyTorch BSD-3-Clause, and the other dependencies.
+- This repository does not include any real-person voice-cloning material; the `ref_audio` advanced API only accepts a reference audio path and reference text, and users must ensure they have the rights to the audio and comply with applicable laws and regulations on synthetic media and voice cloning.

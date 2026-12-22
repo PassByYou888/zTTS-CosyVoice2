@@ -1,77 +1,74 @@
-# zTTS-CosyVoice2 依赖说明
+# zTTS-CosyVoice2 Dependencies
 
-本文说明“Python 控制服务 + CosyVoice2 Python worker + Pascal 接口 + 网页/文件 Demo”各层依赖，确保新手按顺序复制命令即可跑通。
+This document explains the dependencies of each layer in the project: Python control service + CosyVoice2 Python worker + Pascal interface + web/file demos. Follow the commands in order to get a working installation.
 
-## 1. 三层 Python 环境
+## 1. Three Python environments
 
-- **控制层**：`tts_lf_service.py` 与 `src/ttslf/`，只依赖 Python 标准库与 LingoFuse Python 绑定；实测 Python 3.14.7（也支持 3.10+）。
-- **HTTP Bridge / WebUI 层**：`vendor/lingofuse/bridge.py` 需要 Flask 与 requests（实测 Flask 3.1.3、requests 2.34.2）；`demos/web/.../serve_web_demo.py`、`text_file_demo.py` 与 `scripts/download_models.py` 只依赖 Python 标准库。
-- **模型 worker 层**：`src/ttslf/workers/cosyvoice2.py` 运行在独立的 Python 3.11 环境中，加载 CosyVoice2-0.5B 与 `torch`、`torchaudio`、`transformers` 等；不要把模型依赖装进控制层 Python 3.14。
+- **Control layer:** `tts_lf_service.py` and `src/ttslf/` depend only on the Python standard library and the LingoFuse Python binding; tested with Python 3.14.7 (Python 3.10+ is supported).
+- **HTTP Bridge / WebUI layer:** `vendor/lingofuse/bridge.py` requires Flask and requests (tested with Flask 3.1.3 and requests 2.34.2). `demos/web/.../serve_web_demo.py`, `text_file_demo.py`, and `scripts/download_models.py` use only the Python standard library.
+- **Model worker layer:** `src/ttslf/workers/cosyvoice2.py` runs in a separate Python 3.11 environment and loads CosyVoice2-0.5B with `torch`, `torchaudio`, `transformers`, and related packages. Do not install model dependencies into the control-layer Python 3.14 environment.
 
-## 2. 模型 worker 安装（Python 3.11）
+## 2. Model worker installation (Python 3.11)
 
-建议目录结构（`TTS_LAB_ROOT` 可以改成任意目录，下文以 `<tts-workspace>` 为例）：
+Recommended directory layout under `TTS_LAB_ROOT` (any writable directory works; the examples below use `${TTS_LAB_ROOT}`):
 
-- `${TTS_LAB_ROOT}/pythons/`：Python 3.11 基础解释器或 uv 管理目录
-- `${TTS_LAB_ROOT}/envs/cosyvoice/`：CosyVoice2 worker 虚拟环境
-- `${TTS_LAB_ROOT}/models/cosyvoice2/`：CosyVoice2-0.5B 模型文件（不入 Git）
+- `${TTS_LAB_ROOT}/pythons/`: Python 3.11 base interpreter or uv-managed directory.
+- `${TTS_LAB_ROOT}/envs/cosyvoice/`: CosyVoice2 worker virtual environment.
+- `${TTS_LAB_ROOT}/models/cosyvoice2/`: CosyVoice2-0.5B model files (not committed to Git).
 
-Windows 示例（PowerShell）：
+Windows example (PowerShell):
 
 ```powershell
-$env:TTS_LAB_ROOT = '<tts-workspace>'
-python -m venv "$env:TTS_LAB_ROOT\envs\cosyvoice"
+$env:TTS_LAB_ROOT = (Join-Path (Get-Location) 'data')
+<Python>\python.exe -m venv "$env:TTS_LAB_ROOT\envs\cosyvoice"
 & "$env:TTS_LAB_ROOT\envs\cosyvoice\Scripts\python.exe" -m pip install --upgrade pip
 & "$env:TTS_LAB_ROOT\envs\cosyvoice\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 & "$env:TTS_LAB_ROOT\envs\cosyvoice\Scripts\python.exe" -m pip install -r requirements\engine-cosyvoice2-py311.txt
 ```
 
-Linux 示例（Bash）：
+Linux example (Bash):
 
 ```bash
-export TTS_LAB_ROOT=/opt/TTS_Lab
+export TTS_LAB_ROOT="$HOME/TTS_Lab"
 python3.11 -m venv "$TTS_LAB_ROOT/envs/cosyvoice"
 "$TTS_LAB_ROOT/envs/cosyvoice/bin/python" -m pip install --upgrade pip
-# GPU（CUDA 12.4）：按 NVIDIA 驱动与 CUDA 版本选择 cu124 或更新的 PyTorch wheel 索引
+# GPU (CUDA 12.4): choose cu124 or a newer PyTorch wheel index matching the installed driver
 "$TTS_LAB_ROOT/envs/cosyvoice/bin/python" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
-# 纯 CPU 机器改为：
+# Pure CPU machine:
 # "$TTS_LAB_ROOT/envs/cosyvoice/bin/python" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 "$TTS_LAB_ROOT/envs/cosyvoice/bin/python" -m pip install -r requirements/engine-cosyvoice2-py311.txt
 ```
 
-Windows 上 `pyworld` 若没有现成 wheel，需要安装 Visual Studio Build Tools 的 C++ 生成工具；Linux 上需 `build-essential` 与 Python 3.11 头文件（`python3.11-dev`）。实测 Windows 环境已预装好这些包；Linux 命令与依赖来自同一套上游要求，但 Linux 未在本次实测中执行。
+On Windows, if `pyworld` has no prebuilt wheel, install the C++ build tools from Visual Studio Build Tools. On Linux, install `build-essential` and Python 3.11 headers (`python3.11-dev`). Linux commands follow the same upstream requirements, but the Linux flow has not been executed on a physical Linux machine in this delivery.
 
-## 3. CPU 与 GPU 支持
+## 3. CPU and GPU support
 
-- `config/service.json` 默认 `"device": "auto"`：检测到 CUDA 就用 GPU，否则用 CPU。
-- 强制 GPU：改成 `"device": "cuda"`；没有 CUDA 时 worker 会给出明确错误而不是静默退化。
-- 强制 CPU：改成 `"device": "cpu"`；worker 启动前会屏蔽 CUDA 并对模型使用 CPU。
-- 本次实测（GPU 环境（CUDA），GPU 环境（CUDA），torch 2.6.0+cu124）：
-  - GPU 自检：`device=cuda`，`ok=true`，6.4 秒音频，合成 10.47 秒，RTF 1.636（`source-data/demo/selftest_gpu_20261222.json`）。
-  - CPU 自检：`device=cpu`，`ok=true`，5.4 秒音频，合成 14.63 秒，RTF 2.708（`source-data/demo/selftest_cpu_20261222.json`）。
-  - Pascal CLI 10/10 PASS：`cosyvoice2=ready`，合成 9.56 秒音频，synth 15.35 秒，RTF 1.61。
-- 结论：**GPU 推荐，CPU 也能跑通**；CosyVoice2-0.5B 模型约 3.8 GB，建议至少 16 GB 级内存；GPU 建议 8 GB 以上显存。NVIDIA GPU 上短句约为 1.3–1.9× 实时率，长句会更稳定。
+- `config/service.json` defaults to `"device": "auto"`: CUDA is used when detected, otherwise CPU.
+- Force GPU: set `"device": "cuda"`. If CUDA is unavailable, the worker reports a clear error instead of silently falling back.
+- Force CPU: set `"device": "cpu"`. The worker hides CUDA before importing torch and runs the model on CPU.
+- Verified on Windows x64 with `torch 2.6.0+cu124`: both GPU (`device=cuda`) and CPU (`device=cpu`) self-tests report `ok=true`; exact timing figures are in `source-data/demo/selftest_gpu.json` and `source-data/demo/selftest_cpu.json`.
+- Conclusion: **GPU is recommended, and CPU also works.** The CosyVoice2-0.5B model is about 3.8 GiB; at least 16 GB of system memory is recommended, and 8 GB or more of GPU memory is recommended for GPU inference. Short sentences on GPU run around 1.3-1.9x real time, with longer text typically more stable.
 
-## 4. 控制层与 Bridge 依赖
+## 4. Control layer and Bridge dependencies
 
-- `tts_lf_service.py` 不需要 PyTorch，只需要 Python 3.10+；Pascal 侧需要 FPC 3.2.2（Windows x64 实测）与 LingoFuse 原生 DLL。
-- HTTP Bridge 需要 Flask 与 requests：
+- `tts_lf_service.py` does not require PyTorch, only Python 3.10+. The Pascal side needs FPC 3.2.2 (verified on Windows x64) and the LingoFuse native DLLs.
+- The HTTP Bridge requires Flask and requests:
 
 ```powershell
 python -m pip install flask==3.1.3 requests==2.34.2
 ```
 
-- `vendor/lingofuse/bridge.py` 只作为本地 HTTP 转发器；WebUI 与文件批处理默认连接 `http://127.0.0.1:8081`，转发到 LingoFuse App `TTS` / 端点 `ipc:tts`。
+- `vendor/lingofuse/bridge.py` is only a local HTTP forwarder; the WebUI and file batch demo connect to `http://127.0.0.1:8081` by default and forward to LingoFuse App `TTS` / endpoint `ipc:tts`.
 
-## 5. Linux 说明
+## 5. Linux notes
 
-- Python 服务、worker、HTTP Bridge、WebUI 与文件批处理都是跨平台 Python 代码；`scripts/setup_linux.sh`、`scripts/start_service.sh`、`scripts/start_web_demo.sh` 与 `demos/web/_1515_ZTTS_CosyVoice2_WebUI/start_web_demo.sh` 提供了 Linux 直接运行入口。
-- `config/service.json` 默认写的是 Windows 虚拟环境路径 `${TTS_LAB_ROOT}/envs/cosyvoice/Scripts/python.exe`；`src/ttslf/config.py` 在 Linux/macOS 上会自动把它翻译成 `${TTS_LAB_ROOT}/envs/cosyvoice/bin/python`，通常无需手改。若自定义了虚拟环境位置，可直接把该项改成实际的 `bin/python` 路径；模型目录保持 `${TTS_LAB_ROOT}/models/cosyvoice2`。
-- Linux 上 LingoFuse 需要对应平台的 `libLingoFuse.so` 等原生库；如没有该原生库，可跳过 `ipc:tts` 服务，单独使用 `tts_lf_service.py --selftest` 或在 Windows 上运行 Pascal CLI Demo。WebUI 与文件批处理的 HTTP Bridge 也依赖 LingoFuse 的 Python 绑定，未安装时请先用 `--selftest` 验证 worker。
-- Pascal Demo 的编译脚本 `scripts/build_pascal_demo.ps1` 与 `TTS.Service.Manager.pas` 的启动逻辑以 Windows 为实测目标；Linux 上可用 Lazarus/FPC 编译同一套 `clients/pascal/TTS.*.pas` 客户端核心，但需要替换为本机 LingoFuse 库。当前公开记录只声明 Windows FPC 3.2.2 10/10 PASS，Linux Pascal 未实测。
+- The Python service, worker, HTTP Bridge, WebUI, and file batch demo are cross-platform Python code; `scripts/setup_linux.sh`, `scripts/start_service.sh`, `scripts/start_web_demo.sh`, and `demos/web/_1515_ZTTS_CosyVoice2_WebUI/start_web_demo.sh` provide Linux entry points.
+- `config/service.json` defaults to the Windows virtual environment path `${TTS_LAB_ROOT}/envs/cosyvoice/Scripts/python.exe`; `src/ttslf/config.py` automatically translates it to `${TTS_LAB_ROOT}/envs/cosyvoice/bin/python` on Linux/macOS. If a custom virtual environment location is used, update that field to the actual `bin/python` path; keep the model directory at `${TTS_LAB_ROOT}/models/cosyvoice2`.
+- On Linux, LingoFuse requires a matching platform native library (such as `libLingoFuse.so`). Without it, skip the `ipc:tts` service and use `tts_lf_service.py --selftest`, or run the Pascal CLI demo on Windows. The WebUI and file batch HTTP Bridge also depend on the LingoFuse Python binding; without it, verify the worker with `--selftest` first.
+- The Pascal build script `scripts/build_pascal_demo.ps1` and the launcher logic in `TTS.Service.Manager.pas` target Windows. On Linux, the same `clients/pascal/TTS.*.pas` client core can be compiled with Lazarus/FPC after replacing the LingoFuse library with the local platform build, but Linux Pascal has not been tested in this delivery.
 
-## 6. 可选文本前端
+## 6. Optional text frontend
 
-- `config/service.json` 的 `"text_frontend": "none"` 默认关闭 `ttsfrd` / `wetext` 外置文本前端，避免离线环境自动联网下载；CosyVoice2 自带的基础标点清理与分句仍然生效。
-- 如果需要数字/特殊符号更完整的规范化，可在已安装 `ttsfrd` 或 `wetext` 的 Linux 环境把该项改为 `"auto"`，由 worker 自动尝试加载。
-- 本次实测仅使用 `none`，所有样本文本均为中文自然语句。
+- `config/service.json` sets `"text_frontend": "none"` by default, disabling the external `ttsfrd` / `wetext` text frontend to avoid automatic network downloads in offline environments; CosyVoice2's built-in punctuation cleanup and sentence splitting remain active.
+- If fuller normalization of numbers and special symbols is needed, set this field to `"auto"` in an environment where `ttsfrd` or `wetext` is installed, and the worker will try to load it automatically.
+- This delivery tests only `none`; all sample texts are ordinary natural-language sentences.

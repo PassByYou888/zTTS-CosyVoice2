@@ -1,59 +1,56 @@
-# 1516 — zTTS-CosyVoice2 文本文件批量合成 Demo
+# 1516 - zTTS-CosyVoice2 Text-File Batch Synthesis Demo
 
-## 用途
+## Purpose
 
-读取一个文本文件，逐段调用 LingoFuse HTTP Bridge 合成 CosyVoice2 中文语音，输出编号 WAV、`manifest.json` 与一个自包含的 `report.html`（内含每段文字、音频播放器、时长、耗时、RTF、文件大小、下载按钮）。适合旁白稿、字幕稿、提示音批量生成。
+Reads a text file, calls the LingoFuse HTTP Bridge paragraph by paragraph to synthesize CosyVoice2 speech, and writes numbered WAV files, `manifest.json`, and a self-contained `report.html` (containing each paragraph, an audio player, duration, synthesis time, RTF, file size, and a download button). Useful for narration scripts, subtitle drafts, and batch prompt audio.
 
-报告页截图见 `../../screenshots/1516_file_batch.jpg`。
+Report page screenshot: `../../screenshots/1516_file_batch.jpg`.
 
-## 文件
+## Files
 
-- `text_file_demo.py`：仅用 Python 标准库；通过 `urllib` 向 `http://127.0.0.1:8081/TTS/tts.synthesize` 发 POST。
-- `sample_zh.txt`：3 段中文示例文本（空行分隔）。
+- `text_file_demo.py`: Python standard library only; sends POST requests to `http://127.0.0.1:8081/TTS/tts.synthesize` via `urllib`.
+- `sample_en.txt`: 3 English sample paragraphs separated by blank lines.
 
-## 用法
+## Usage
 
-先启动服务和 HTTP Bridge（最简单：运行一次 WebUI 的 `start_web_demo.ps1` 或 `start_web_demo.sh`，它会同时启动服务、Bridge 和网页；或者按 `docs/BUILD_AND_RUN.md` 手动启动前两个）。
+Start the service and HTTP Bridge first (the simplest way is to run the WebUI `start_web_demo.ps1` or `start_web_demo.sh`, which starts the service, Bridge, and web server together; or start the first two manually as described in `docs/BUILD_AND_RUN.md`).
 
 ```powershell
-cd <仓库目录>
-$env:TTS_LAB_ROOT = '<tts-workspace>'
+cd <repository>
+$env:TTS_LAB_ROOT = '<data-root>'
 python -X utf8 demos\file_batch\_1516_ZTTS_CosyVoice2_FileReader\text_file_demo.py `
-  --file demos\file_batch\_1516_ZTTS_CosyVoice2_FileReader\sample_zh.txt `
-  --out-dir <tts-workspace>\out\file_demo_1516 `
-  --title "zTTS-CosyVoice2 文件合成演示"
+  --file demos\file_batch\_1516_ZTTS_CosyVoice2_FileReader\sample_en.txt `
+  --out-dir <data-root>\out\file_demo_1516 `
+  --title "zTTS-CosyVoice2 File Batch Demo"
 ```
 
-Linux 把续行符改成 `\`，Python 命令改为 `python3`。打开输出目录的 `report.html` 即可试听与下载。
+On Linux, replace the line continuation with `\` and use `python3`. Open `report.html` in the output directory to play and download the audio.
 
-## 参数
+## Options
 
-- `--file`：必填，输入文本文件；支持 UTF-8（带/不带 BOM）与 GB18030 回退。
-- `--mode paragraph|line`：默认 `paragraph`，按空行分段并把段内换行合并为空格；`line` 表示每个非空行一段。
-- `--bridge`：默认 `http://127.0.0.1:8081`。
-- `--voice`：默认 `default_zh_female`。
-- `--speed`：默认 `1.0`，范围 0.5–2.0。
-- `--title`：报告标题；默认是输入文件名（不含扩展名）。
-- `--out-dir`：输出目录；默认在服务 `out_dir` 下创建 `file_demo_<时间戳>`。
-- `--limit`：最多合成前 N 段，默认 0 表示全部。
+- `--file`: required input text file; supports UTF-8 (with or without BOM) with GB18030 fallback.
+- `--mode paragraph|line`: default `paragraph`, splitting on blank lines and joining line breaks inside a paragraph with spaces; `line` treats each non-empty line as a paragraph.
+- `--bridge`: default `http://127.0.0.1:8081`.
+- `--voice`: default `default_zh_female`.
+- `--speed`: default `1.0`, range 0.5-2.0.
+- `--title`: report title; defaults to the input filename without extension.
+- `--out-dir`: output directory; defaults to a `file_demo_<timestamp>` folder under the service `out_dir`.
+- `--limit`: synthesize at most the first N paragraphs; default 0 means all.
 
-## 输出
+## Output
 
-- `01_<stem>.wav`、`02_<stem>.wav` …：每段一个 24 kHz 单声道 WAV。
-- `report.html`：带播放器与元数据的报告页（无外部依赖，可离线打开）。
-- `manifest.json`：源文件、模式、语音、每段音频路径/时长/耗时/RTF/大小与总耗时。
+- `01_<stem>.wav`, `02_<stem>.wav`, ...: one 24 kHz mono WAV per paragraph.
+- `report.html`: report page with audio players and metadata (no external dependencies, works offline).
+- `manifest.json`: source file, mode, voice, and per-paragraph audio path/duration/synthesis time/RTF/size plus total time.
 
-## 实测（2026-12-22，GPU 环境（CUDA），NVIDIA GPU）
+## Verification (Windows x64)
 
-- `sample_zh.txt` 共 3 段：
-  - 01：12.36 秒音频 / synth 18.204 秒 / RTF 1.473 / 1,186,640 B
-  - 02：10.60 秒音频 / synth 14.194 秒 / RTF 1.339 / 1,017,680 B
-  - 03：14.64 秒音频 / synth 20.419 秒 / RTF 1.395 / 1,405,520 B
-- 汇总：3/3 成功，总时长 37.6 秒，总合成 52.817 秒，总耗时 53.5 秒，exit 0。
-- 证据：`source-data/demo/file_batch_1516_run.log`、`manifest.json`、`report.html`；报告页截图 `demos/screenshots/1516_file_batch.jpg`。
+- `sample_en.txt` has 3 paragraphs; all 3 synthesize successfully.
+- Summary: 3/3 success, exit 0; per-segment metrics are recorded in `source-data/demo/file_batch_1516_run.log` and `manifest.json`.
+- Evidence: `source-data/demo/file_batch_1516_run.log`, `manifest.json`, `report.html`; report page screenshot `demos/screenshots/1516_file_batch.jpg`.
 
-## 排错
+## Troubleshooting
 
-- `LingoFuse HTTP Bridge 不可达`：先运行 WebUI 启动脚本，或手动启动 `tts_lf_service.py` 与 `vendor\lingofuse\bridge.py`。
-- 某段失败会返回非零退出码并在 stderr 打印段号与错误详情；`manifest.json` 只在全部段成功后写入。
-- 长文本耗时会按段累加；首次调用包含约 80–100 秒模型加载时间，后续段会明显更快（加载后每段 synth 约 14–21 秒）。
+- `LingoFuse HTTP Bridge unreachable`: run the WebUI launcher first, or manually start `tts_lf_service.py` and `vendor\lingofuse\bridge.py`.
+- If any paragraph fails, the script exits non-zero and prints the paragraph number and error details to stderr; `manifest.json` is written only after all paragraphs succeed.
+- Long text time accumulates per paragraph; the first call includes about 80-100 seconds of model loading, and later paragraphs are noticeably faster (about 14-21 seconds of synthesis per paragraph after loading).

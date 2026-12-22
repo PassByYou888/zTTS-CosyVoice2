@@ -1,90 +1,80 @@
-# 模型说明与下载（CosyVoice2-0.5B）
+# Model Guide and Download (CosyVoice2-0.5B)
 
-zTTS-CosyVoice2 只需要 **一个模型：CosyVoice2-0.5B**（阿里 FunAudioLLM，Apache-2.0）。模型权重不进入 Git 仓库，由 `scripts/download_models.py` 按 `config/models.json` 下载到 `${TTS_LAB_ROOT}/models/cosyvoice2/`。
+zTTS-CosyVoice2 needs **one model only: CosyVoice2-0.5B** (FunAudioLLM, Apache-2.0). Model weights are not committed to the Git repository; `scripts/download_models.py` downloads them according to `config/models.json` into `${TTS_LAB_ROOT}/models/cosyvoice2/`.
 
-## 1. 模型仓库在哪
+## 1. Where is the model repository?
 
-- 默认下载源（国内推荐，项目自有镜像收集）：
-  https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice2
-- ModelScope 上游原仓：
-  https://www.modelscope.cn/models/iic/CosyVoice2-0.5B
-- HuggingFace 上游原仓（默认用 hf-mirror.com）：
-  https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B
-- 上游代码仓：
-  https://github.com/FunAudioLLM/CosyVoice （本地固定在 `engines/CosyVoice/`，提交 `06becc8476ae40d1cb9afe8143e7311e650a301c`）
+- Default download source (dedicated ModelScope mirror): https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice2
+- ModelScope upstream repository: https://www.modelscope.cn/models/iic/CosyVoice2-0.5B
+- HuggingFace upstream repository (hf-mirror.com by default): https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B
+- Upstream source repository: https://github.com/FunAudioLLM/CosyVoice (vendored locally under `engines/CosyVoice/`, pinned commit `06becc8476ae40d1cb9afe8143e7311e650a301c`)
 
-## 2. 模型内容（12 个文件，约 3.8 GB）
+## 2. Model contents (12 files, about 3.8 GiB)
 
-根目录文件：
+Root-level files:
 
-- `llm.pt`：2,023,316,821 B
-- `flow.pt`：450,575,567 B
-- `hift.pt`：83,390,254 B
-- `speech_tokenizer_v2.onnx`：496,082,973 B
-- `campplus.onnx`：28,303,423 B
-- `cosyvoice2.yaml`：7,330 B
+- `llm.pt`: 2,023,316,821 bytes
+- `flow.pt`: 450,575,567 bytes
+- `hift.pt`: 83,390,254 bytes
+- `speech_tokenizer_v2.onnx`: 496,082,973 bytes
+- `campplus.onnx`: 28,303,423 bytes
+- `cosyvoice2.yaml`: 7,330 bytes
 
-`CosyVoice-BlankEN/` 子目录（文本/语言模型相关权重与分词器）：
+`CosyVoice-BlankEN/` subdirectory (text/language-model weights and tokenizer):
 
-- `model.safetensors`：988,097,824 B
-- `config.json`、`generation_config.json`、`tokenizer_config.json`、`vocab.json`、`merges.txt`
+- `model.safetensors`: 988,097,824 bytes
+- `config.json`, `generation_config.json`, `tokenizer_config.json`, `vocab.json`, `merges.txt`
 
-每个文件的精确字节数与 SHA256 都写在 `config/models.json` 中。
+Exact byte sizes and SHA256 values for every file are recorded in `config/models.json`.
 
-## 3. 下载命令
+## 3. Download commands
 
-在仓库根目录执行（`TTS_LAB_ROOT` 默认是 `<仓库>/data`，可改为 `<tts-workspace>` 或 `/opt/TTS_Lab`）：
+Run from the repository root. `TTS_LAB_ROOT` defaults to `<repository>/data`; set it to any writable data root.
 
 ```powershell
 # Windows
-$env:TTS_LAB_ROOT = '<tts-workspace>'
+$env:TTS_LAB_ROOT = (Join-Path (Get-Location) 'data')
 python scripts\download_models.py --hash --model cosyvoice2
 python scripts\download_models.py --check --hash --model cosyvoice2
 ```
 
 ```bash
 # Linux
-export TTS_LAB_ROOT=/opt/TTS_Lab
+export TTS_LAB_ROOT="$HOME/TTS_Lab"
 python3 scripts/download_models.py --hash --model cosyvoice2
 python3 scripts/download_models.py --check --hash --model cosyvoice2
 ```
 
-- `--hash`：下载时同时校验 SHA256（会多花一点 CPU 时间，但更可靠）。
-- `--check --hash`：只检查本地文件大小与 SHA256，不联网下载；模型完整时输出 `模型完整 1 / 1，缺失文件 0，异常文件 0`。
-- `--dest <dir>`：临时指定数据根；注意它只影响下载目录，服务仍需把 `TTS_LAB_ROOT`（或 `config/service.json` 的 `data_root`）指向同一目录。
-- 下载器仅用 Python 标准库，不需要安装第三方包；支持 `.part` 断点续传与大小校验。
-- 也可以不通过本仓库，直接手动从 ModelScope 上游原仓下载同名文件放到 `${TTS_LAB_ROOT}/models/cosyvoice2/`，再运行 `--check --hash` 校验。
+- `--hash`: verify SHA256 during download (slightly slower, more reliable).
+- `--check --hash`: check local file sizes and SHA256 only, without downloading; when complete it prints `1 / 1 models complete, 0 missing files, 0 abnormal files`.
+- `--dest <dir>`: temporarily override the data root for the downloader; remember that the service still needs `TTS_LAB_ROOT` (or `data_root` in `config/service.json`) to point to the same directory.
+- The downloader uses only the Python standard library, needs no third-party packages, and supports `.part` resume and size checks.
+- You can also download the same files manually from the ModelScope upstream repository into `${TTS_LAB_ROOT}/models/cosyvoice2/`, then run `--check --hash`.
 
-本次交付实测：
+Verified in this delivery:
 
-- `--check --hash`：`模型完整 1 / 1，缺失文件 0，异常文件 0`（日志 `source-data/demo/model_check.log`）。
-- 下载器端到端抽样：先用一个仅含 2 个小文件的临时清单，从 `PassByYou888/tts-lf-cosyvoice2` 成功下载 242 B 与 659 B 并校验，日志 `source-data/demo/download_test.log`；随后对 `<tts-workspace>` 全量校验 12 个文件全部通过。
+- `--check --hash`: `1 / 1 models complete, 0 missing files, 0 abnormal files` (log `source-data/demo/model_check.log`).
+- Downloader end-to-end sample: using a temporary two-file manifest, downloaded two small files from `PassByYou888/tts-lf-cosyvoice2` and verified them successfully; log `source-data/demo/download_test.log`; the full 12-file local model check also passed.
 
-## 4. 目录结构
+## 4. Directory layout
 
-```text
-${TTS_LAB_ROOT}/
-  models/
-    cosyvoice2/
-      llm.pt
-      flow.pt
-      hift.pt
-      speech_tokenizer_v2.onnx
-      campplus.onnx
-      cosyvoice2.yaml
-      CosyVoice-BlankEN/
-        config.json
-        generation_config.json
-        model.safetensors
-        tokenizer_config.json
-        vocab.json
-        merges.txt
-```
+- `${TTS_LAB_ROOT}/models/cosyvoice2/llm.pt`
+- `${TTS_LAB_ROOT}/models/cosyvoice2/flow.pt`
+- `${TTS_LAB_ROOT}/models/cosyvoice2/hift.pt`
+- `${TTS_LAB_ROOT}/models/cosyvoice2/speech_tokenizer_v2.onnx`
+- `${TTS_LAB_ROOT}/models/cosyvoice2/campplus.onnx`
+- `${TTS_LAB_ROOT}/models/cosyvoice2/cosyvoice2.yaml`
+- `${TTS_LAB_ROOT}/models/cosyvoice2/CosyVoice-BlankEN/config.json`
+- `${TTS_LAB_ROOT}/models/cosyvoice2/CosyVoice-BlankEN/generation_config.json`
+- `${TTS_LAB_ROOT}/models/cosyvoice2/CosyVoice-BlankEN/model.safetensors`
+- `${TTS_LAB_ROOT}/models/cosyvoice2/CosyVoice-BlankEN/tokenizer_config.json`
+- `${TTS_LAB_ROOT}/models/cosyvoice2/CosyVoice-BlankEN/vocab.json`
+- `${TTS_LAB_ROOT}/models/cosyvoice2/CosyVoice-BlankEN/merges.txt`
 
-`config/service.json` 的 `model_dir` 默认为 `${TTS_LAB_ROOT}/models/cosyvoice2`；如果模型放在别处，改这一项即可。
+`config/service.json` defaults `model_dir` to `${TTS_LAB_ROOT}/models/cosyvoice2`; change that field if the model is stored elsewhere.
 
-## 5. 内置参考音色与自定义克隆
+## 5. Built-in reference voice and custom cloning
 
-- 默认音色 `default_zh_female`：使用随仓库分发的 `assets/voices/default_zh_female.wav`（复制自 CosyVoice 上游 `asset/zero_shot_prompt.wav`，约 3.48 秒），参考文本为“希望你以后能够做的比我还好呦。”；启动 worker 时缓存为 `default_zh_female`，之后每次合成都走同一个零样本说话人 ID。
-- 高级接口：可在调用时额外传 `ref_audio`（本地参考 WAV 绝对路径，最长 30 秒）与 `ref_text`（参考音频对应的文字）。这两个参数不传时使用默认音色；传了就会按参考音频做零样本克隆，并在 worker 内按内容哈希缓存最多 4 个临时音色。
-- 许可证：CosyVoice2-0.5B 与上游代码均为 Apache-2.0，归属与再分发注意见 `THIRD_PARTY_NOTICES.md`。
+- Default voice `default_zh_female`: uses the bundled `assets/voices/default_zh_female.wav` (copied from the CosyVoice upstream `asset/zero_shot_prompt.wav`, about 3.48 seconds). The matching reference transcript is stored in `config/service.json` as runtime data. When the worker starts, this reference is cached as `default_zh_female`, and later synthesis calls reuse the same zero-shot speaker ID.
+- Advanced API: pass optional `ref_audio` (local reference WAV absolute path, at most 30 seconds) and `ref_text` (transcript matching the reference audio). If neither is passed, the default voice is used; if provided, zero-shot cloning is performed with the reference audio, and the worker caches up to 4 temporary voices by content hash.
+- Licensing: CosyVoice2-0.5B and upstream code are Apache-2.0; see `THIRD_PARTY_NOTICES.md` for attribution and redistribution notes.
