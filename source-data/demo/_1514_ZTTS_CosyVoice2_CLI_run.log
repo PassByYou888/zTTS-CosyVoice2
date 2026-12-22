@@ -1,13 +1,13 @@
-demo exe dir: U:\zTTS-CosyVoice2\demos\pascal\Binary
-service config: python=C:\Python314\python.exe script=U:\zTTS-CosyVoice2\tts_lf_service.py
-service search: script found: U:\zTTS-CosyVoice2\tts_lf_service.py | python found: C:\Python314\python.exe
-[PASS] service_ready - TTS service ready: zTTS-CosyVoice2 0.1.0  app=TTS  default=cosyvoice2  engines=1  ready=0  synth=0  fail=0
+demo exe dir: <repo>\demos\pascal\Binary
+service config: python=<repo>\venv\Scripts\python.exe script=<repo>\tts_lf_service.py
+service search: script found: <repo>\tts_lf_service.py | python found: <repo>\venv\Scripts\python.exe
+[PASS] service_ready - TTS service ready: zTTS-CosyVoice2 0.1.0  app=TTS  default=cosyvoice2  engines=1  ready=1  synth=2  fail=1  [cosyvoice2:ready]
 [PASS] client_connect - endpoint=ipc:tts
-[PASS] info - zTTS-CosyVoice2 0.1.0  app=TTS  default=cosyvoice2  engines=1  ready=0  synth=0  fail=0
-[PASS] list_engines - count=1 default=cosyvoice2 cosyvoice2=stopped
+[PASS] info - zTTS-CosyVoice2 0.1.0  app=TTS  default=cosyvoice2  engines=1  ready=1  synth=2  fail=1  [cosyvoice2:ready]
+[PASS] list_engines - count=1 default=cosyvoice2 cosyvoice2=ready
 [PASS] list_voices_cosyvoice2 - count=1 default=default_zh_female
-[PASS] synth_cosyvoice2 - [cosyvoice2 voice=default_zh_female] D:\TTS_Lab\out\pascal_cosyvoice2_demo.wav  9.56s @24000Hz  synth=15.35s rtf=1.61  file=917840B
+[PASS] synth_cosyvoice2 - [cosyvoice2 voice=default_zh_female] out\pascal_cosyvoice2_demo.wav  11.52s @24000Hz  synth=34.07s rtf=2.96  file=1106000B
 [PASS] error_unknown_engine - code=UNKNOWN_ENGINE msg=unknown engine 'no_such_engine' (known: cosyvoice2)
 [PASS] error_empty_text - code=TEXT_EMPTY msg=params.text must be a non-empty string
 [PASS] workers_ready - cosyvoice2=ready ready_total=1
-[PASS] service_stopped - service stopped
+[PASS] service_stopped - service stopped (terminated after timeout)

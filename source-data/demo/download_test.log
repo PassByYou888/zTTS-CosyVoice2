@@ -1,13 +1,10 @@
-提示: --dest 只影响本次下载位置；请同步设置 TTS_LAB_ROOT 或在 config/service.json 的 data_root 指向同一目录。
-来源: modelscope (自有 ModelScope 独立仓库（默认，仓库 ID 见 config/models.json）)
-目标根目录: C:\Temp\cosy_test\dl
-[cosyvoice2] CosyVoice2-0.5B（阿里 FunAudioLLM）（2 个文件，901 B）
-  下载 CosyVoice-BlankEN/generation_config.json [1/2]  (242 B)
+Source: modelscope (dedicated ModelScope repository; repository IDs are listed in config/models.json)
+Destination root: <temp-data-root>
+[cosyvoice2] CosyVoice2-0.5B (Alibaba FunAudioLLM) (2 files, 901 B)
+  Download CosyVoice-BlankEN/generation_config.json [1/2]  (242 B)
+  CosyVoice-BlankEN/generation_config.json [1/2]  100.0%  242 B / 242 B
+  Download CosyVoice-BlankEN/config.json [2/2]  (659 B)
+  CosyVoice-BlankEN/config.json [2/2]  100.0%  659 B / 659 B
+  [DONE] <temp-data-root>\models\cosyvoice2
 
-  CosyVoice-BlankEN/generation_config.json [1/2]  100.0%  242 B / 242 B  236.3 KB/s
-  下载 CosyVoice-BlankEN/config.json [2/2]  (659 B)
-
-  CosyVoice-BlankEN/config.json [2/2]  100.0%  659 B / 659 B  584.9 KB/s
-  [完成] C:\Temp\cosy_test\dl\models\cosyvoice2
-
-全部模型文件就绪。可运行: python scripts/download_models.py --check
+All model files are ready. Run: python scripts/download_models.py --check

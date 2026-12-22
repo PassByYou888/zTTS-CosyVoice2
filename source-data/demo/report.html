@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sample_zh · zTTS-CosyVoice2 文件合成报告</title>
+<title>zTTS-CosyVoice2 File Batch Report · zTTS-CosyVoice2 File Batch Report</title>
 <style>
 :root { --bg:#07101f; --panel:rgba(16,30,54,.9); --line:rgba(125,211,252,.17); --text:#f3f7ff; --muted:#94a9c7; --cyan:#38bdf8; --teal:#2dd4bf; }
 * { box-sizing:border-box; }
-body { margin:0; color:var(--text); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+body { margin:0; color:var(--text); font-family:"Segoe UI",system-ui,sans-serif;
   background: radial-gradient(900px 500px at 8% -10%, rgba(56,189,248,.25), transparent 60%),
               radial-gradient(760px 480px at 96% 0%, rgba(167,139,250,.22), transparent 62%),
               radial-gradient(700px 500px at 50% 110%, rgba(45,212,191,.16), transparent 62%), var(--bg);
@@ -43,49 +43,49 @@ audio { width:100%; height:40px; margin-bottom:10px; }
   <section class="hero">
     <div>
       <div class="kicker">zTTS-CosyVoice2 · File Batch Demo 1516</div>
-      <h1>sample_zh</h1>
-      <p class="sub">源文件 sample_zh.txt · 共 3 段 · 通过 LingoFuse HTTP Bridge POST /TTS/tts.synthesize 合成 · default_zh_female</p>
+      <h1>zTTS-CosyVoice2 File Batch Report</h1>
+      <p class="sub">Source file sample_en.txt · 3 segments · synthesized via LingoFuse HTTP Bridge POST /TTS/tts.synthesize · default_zh_female</p>
     </div>
     <div class="summary">
-      <div class="stat"><b>3</b><span>语音片段</span></div>
-      <div class="stat"><b>37.60 s</b><span>总时长</span></div>
-      <div class="stat"><b>1.40</b><span>平均 RTF</span></div>
+      <div class="stat"><b>3</b><span>Segments</span></div>
+      <div class="stat"><b>37.84 s</b><span>Total duration</span></div>
+      <div class="stat"><b>2.85</b><span>Average RTF</span></div>
     </div>
   </section>
 
     <article class="seg">
       <div class="seg-head">
         <div class="num">01</div>
-        <div class="seg-title">语音片段 01</div>
-        <div class="badge">12.36 s · RTF 1.47 · 1.13 MB</div>
+        <div class="seg-title">Speech segment 01</div>
+        <div class="badge">12.72 s · RTF 2.85 · 1.16 MB</div>
       </div>
-      <p class="text">欢迎使用 zTTS-CosyVoice2 文件批量合成演示。只需准备一个文本文件，就能一次生成多段中文语音。</p>
-      <audio controls preload="metadata" src="01_sample_zh.wav"></audio>
-      <div class="seg-foot"><span>合成耗时 18.20 s</span><span>01_sample_zh.wav</span><a class="dl" href="01_sample_zh.wav" download>下载 WAV</a></div>
+      <p class="text">Welcome to the zTTS-CosyVoice2 file batch synthesis demo. Prepare a text file and generate multiple speech segments in one run.</p>
+      <audio controls preload="metadata" src="01_sample_en.wav"></audio>
+      <div class="seg-foot"><span>Synthesis 36.32 s</span><span>01_sample_en.wav</span><a class="dl" href="01_sample_en.wav" download>Download WAV</a></div>
     </article>
 
     <article class="seg">
       <div class="seg-head">
         <div class="num">02</div>
-        <div class="seg-title">语音片段 02</div>
-        <div class="badge">10.60 s · RTF 1.34 · 993.8 KB</div>
+        <div class="seg-title">Speech segment 02</div>
+        <div class="badge">10.96 s · RTF 2.87 · 1.00 MB</div>
       </div>
-      <p class="text">每一段之间用空行分隔，程序会逐段调用 LingoFuse HTTP Bridge，并生成带播放器的网页报告。</p>
-      <audio controls preload="metadata" src="02_sample_zh.wav"></audio>
-      <div class="seg-foot"><span>合成耗时 14.19 s</span><span>02_sample_zh.wav</span><a class="dl" href="02_sample_zh.wav" download>下载 WAV</a></div>
+      <p class="text">Separate paragraphs with blank lines. The program calls the LingoFuse HTTP Bridge for each segment and creates an HTML report with audio players.</p>
+      <audio controls preload="metadata" src="02_sample_en.wav"></audio>
+      <div class="seg-foot"><span>Synthesis 31.48 s</span><span>02_sample_en.wav</span><a class="dl" href="02_sample_en.wav" download>Download WAV</a></div>
     </article>
 
     <article class="seg">
       <div class="seg-head">
         <div class="num">03</div>
-        <div class="seg-title">语音片段 03</div>
-        <div class="badge">14.64 s · RTF 1.40 · 1.34 MB</div>
+        <div class="seg-title">Speech segment 03</div>
+        <div class="badge">14.16 s · RTF 2.83 · 1.30 MB</div>
       </div>
-      <p class="text">所有语音都由本机 CosyVoice2 中文模型合成，默认使用内置女声，无需录音；音频采用 24 千赫兹采样率，可在线试听或下载保存。</p>
-      <audio controls preload="metadata" src="03_sample_zh.wav"></audio>
-      <div class="seg-foot"><span>合成耗时 20.42 s</span><span>03_sample_zh.wav</span><a class="dl" href="03_sample_zh.wav" download>下载 WAV</a></div>
+      <p class="text">All speech is synthesized locally by CosyVoice2-0.5B at 24 kHz. You can listen online or download the WAV files.</p>
+      <audio controls preload="metadata" src="03_sample_en.wav"></audio>
+      <div class="seg-foot"><span>Synthesis 40.00 s</span><span>03_sample_en.wav</span><a class="dl" href="03_sample_en.wav" download>Download WAV</a></div>
     </article>
-  <div class="foot"><span><b>zTTS-CosyVoice2</b> · CosyVoice2 中文 ZH · 24 kHz WAV</span><span>服务运行 52.8 s · 2026-12-22 03:21</span></div>
+  <div class="foot"><span><b>zTTS-CosyVoice2</b> · CosyVoice2 · 24 kHz WAV</span><span>Service run 107.8 s · 2026-12-22 09:44</span></div>
 </div>
 </body>
 </html>

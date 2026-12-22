@@ -1,39 +1,39 @@
 {
   "project": "zTTS-CosyVoice2",
-  "generated_at": "2026-12-22T03:31:07",
-  "source": "真实运行 zTTS-CosyVoice2 服务（LingoFuse HTTP Bridge + CosyVoice2-0.5B on AIBASE5 Tesla P40 CUDA）后由 Edge headless 截图，png2jpg q50 转 JPG，校验 JPEG 魔数与尺寸一致后删除 PNG。",
+  "generated_at": "2026-12-22T10:00:42",
+  "note": "Demo screenshots captured from real English runs on Windows x64; PNG was converted to quality-50 JPG with a local png2jpg tool; PNG dimensions were checked equal to JPG dimensions; no mouse cursor.",
   "screenshots": [
     {
-      "file": "1514_pascal_cli.jpg",
+      "file": "demos/screenshots/1514_pascal_cli.jpg",
       "width": 1280,
       "height": 590,
-      "bytes": 53390,
-      "sha256": "06a24e14be993372d3df863643d86980a8ebfda43bcc35ba54297e295080b5d8",
-      "description": "Pascal CLI 1514 --auto 10/10 PASS 实测输出（终端样式）"
+      "bytes": 72760,
+      "sha256": "89ad1e11af97552db05bd151b4c3b152d08fa39c929de8de1660e59496926b20",
+      "source": "Pascal CLI 1514 --auto real-run output (10/10 PASS, 11.52 s WAV, 24 kHz) rendered as a terminal-style page from _1514_ZTTS_CosyVoice2_CLI_run.log"
     },
     {
-      "file": "1515_webui_desktop.jpg",
+      "file": "demos/screenshots/1515_webui_desktop.jpg",
       "width": 1440,
       "height": 900,
-      "bytes": 77706,
-      "sha256": "b6d02b1145ed201c7493138155d88a8aabe5ccad2a83b83da2c70afa550ae197",
-      "description": "WebUI 1515 桌面端真实合成结果、播放器与元数据"
+      "bytes": 72311,
+      "sha256": "69eabdb9759a16aaba3f1d1dbab7441d2c5f08f38114ad7ec5f82f4729b42d6a",
+      "source": "WebUI 1515 desktop, real English synthesis via LingoFuse HTTP Bridge: 6.24 s WAV, RTF 3.13, English UI"
     },
     {
-      "file": "1515_webui_mobile.jpg",
+      "file": "demos/screenshots/1515_webui_mobile.jpg",
       "width": 500,
       "height": 1900,
-      "bytes": 70652,
-      "sha256": "cbb1943becc1f22973ae33dc5d34b28e92f876693f3d0e732d24b338f68380d1",
-      "description": "WebUI 1515 窄屏/手机端完整页面真实合成结果"
+      "bytes": 71030,
+      "sha256": "b57241c1e97713ca85626c82c7f06cbe9cadffa042b45b874aad02a0be2870e8",
+      "source": "WebUI 1515 narrow/mobile layout, real English synthesis: 6.68 s WAV, RTF 3.00, English UI"
     },
     {
-      "file": "1516_file_batch.jpg",
+      "file": "demos/screenshots/1516_file_batch.jpg",
       "width": 1280,
-      "height": 900,
-      "bytes": 64190,
-      "sha256": "7bda0e4416d6db4296168a4a123a99015a5880a38d3fa3cdd1c60f0d62092208",
-      "description": "文件批处理 1516 report.html，3 段音频与播放器"
+      "height": 1040,
+      "bytes": 72747,
+      "sha256": "48918ad1873a45f967021845a36d0df15a4b84628e017d07cf7a562a276ba9b3",
+      "source": "File Batch 1516 English report.html from real run: 3/3 English paragraphs, total 37.84 s, average RTF 2.85"
     }
   ]
 }

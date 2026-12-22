@@ -1,1 +1,22 @@
-{"ok": true, "data": {"audio_path": "D:\\TTS_Lab\\out\\tts_cosyvoice2_20261222_034135_001.wav", "duration_s": 7.4, "synth_s": 12.822, "synth_ms": 12822.4, "rtf": 1.733, "sample_rate": 24000, "device": "cuda", "voice": "default_zh_female", "custom_reference": false, "custom_reference_seconds": 0.0, "file_bytes": 710480, "engine": "cosyvoice2", "speed": 1.0, "text_chars": 34, "wall_ms": 92657.7, "audio_url": "/audio/tts_cosyvoice2_20261222_034135_001.wav", "audio_name": "tts_cosyvoice2_20261222_034135_001.wav"}}
+{
+  "ok": true,
+  "data": {
+    "audio_path": "out\\tts_cosyvoice2_20261222_093906_001.wav",
+    "duration_s": 6.16,
+    "synth_s": 18.966,
+    "synth_ms": 18965.6,
+    "rtf": 3.079,
+    "sample_rate": 24000,
+    "device": "cpu",
+    "voice": "default_zh_female",
+    "custom_reference": false,
+    "custom_reference_seconds": 0.0,
+    "file_bytes": 591440,
+    "engine": "cosyvoice2",
+    "speed": 1.0,
+    "text_chars": 51,
+    "wall_ms": 101804.8,
+    "audio_url": "/audio/tts_cosyvoice2_20261222_093906_001.wav",
+    "audio_name": "tts_cosyvoice2_20261222_093906_001.wav"
+  }
+}
