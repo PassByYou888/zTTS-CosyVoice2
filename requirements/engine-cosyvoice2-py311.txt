@@ -7,7 +7,7 @@
 # Then install these runtime dependencies:
 #   pip install -r requirements/engine-cosyvoice2-py311.txt
 #
-# Verified on Python 3.11.18 with torch 2.6.0+cu124 on NVIDIA Tesla P40 (Windows x64),
+# Verified on Python 3.11.18 with torch 2.6.0+cu124 on a CUDA-capable NVIDIA GPU (Windows x64),
 # and with the same wheel set on CPU. Linux uses the same versions; install a matching
 # CUDA runtime for GPU or the CPU wheel for CPU.
 

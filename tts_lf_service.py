@@ -80,7 +80,7 @@ def main(argv=None) -> int:
                 return 0
             params = {
                 "engine": args.engine or cfg.get("default_engine"),
-                "text": args.text or "你好，这是 zTTS-CosyVoice2 服务的自检合成。",
+                "text": args.text or "Hello, this is the zTTS-CosyVoice2 service self-test synthesis.",
             }
             res = reg.synthesize(params)
             print(json.dumps({"ok": True, "data": res}, ensure_ascii=False, indent=2))

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run an in-process CosyVoice2 self-test (spawns worker, synthesizes one sentence, prints JSON).
 # Usage:
-#   bash scripts/run_selftest.sh ["自定义文本"]
+#   bash scripts/run_selftest.sh ["custom text"]
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -14,6 +14,6 @@ if [ -z "${TTS_LAB_ROOT:-}" ]; then
   fi
 fi
 export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
-TEXT="${1:-你好，这是 zTTS-CosyVoice2 在 Linux 上的语音合成自检。}"
+TEXT="${1:-Hello, this is the zTTS-CosyVoice2 self-test on Linux.}"
 
 exec "$PY" -X utf8 "$ROOT/tts_lf_service.py" --selftest --engine cosyvoice2 --text "$TEXT"

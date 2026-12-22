@@ -9,7 +9,7 @@
   "worker_call_timeout_s": 600,
   "engines": {
     "cosyvoice2": {
-      "title": "CosyVoice2-0.5B（阿里 FunAudioLLM，零样本语音克隆）— zTTS-CosyVoice2 独立版",
+      "title": "CosyVoice2-0.5B (FunAudioLLM, zero-shot voice cloning) - zTTS-CosyVoice2 standalone edition",
       "upstream": "https://github.com/FunAudioLLM/CosyVoice",
       "license": "Apache-2.0",
       "adapter": "cosyvoice2",
@@ -47,10 +47,10 @@
       "voices": [
         {
           "id": "default_zh_female",
-          "name": "默认女声（内置参考音频，直接输入文字即可）"
+          "name": "Default female voice (built-in reference audio; just type text)"
         }
       ],
-      "notes": "24 kHz；默认内置参考音色，无需录音即可合成；支持自定义参考音频与参考文本（高级）；GPU 推荐，CPU 可运行但较慢"
+      "notes": "24 kHz; built-in default voice allows synthesis without recording; custom reference audio and text are supported as an advanced API; GPU recommended, CPU supported but slower"
     }
   }
 }

@@ -1,26 +1,26 @@
 {
   "schema": 1,
-  "description": "zTTS-CosyVoice2 模型清单：CosyVoice2-0.5B 的 12 个运行文件、字节数与 SHA256；默认从自有 ModelScope 仓库 PassByYou888/tts-lf-cosyvoice2 下载，模型权重不入 Git 仓库。",
+  "description": "zTTS-CosyVoice2 model manifest: the 12 runtime files of CosyVoice2-0.5B with byte sizes and SHA256 values. By default files are downloaded from the dedicated ModelScope repository PassByYou888/tts-lf-cosyvoice2; model weights are not committed to Git.",
   "default_source": "modelscope",
   "models_root": "models",
   "sources": {
     "modelscope": {
-      "label": "自有 ModelScope 仓库（默认）",
+      "label": "Dedicated ModelScope repository (default)",
       "url": "https://www.modelscope.cn/models/{repo}/resolve/{revision}/{path}"
     },
     "upstream": {
-      "label": "ModelScope 上游仓库",
+      "label": "ModelScope upstream repository",
       "url": "https://www.modelscope.cn/models/{repo}/resolve/{revision}/{path}"
     },
     "hf": {
-      "label": "hf-mirror.com 镜像",
+      "label": "hf-mirror.com mirror",
       "url": "https://hf-mirror.com/{repo}/resolve/{revision}/{path}"
     }
   },
   "models": [
     {
       "name": "cosyvoice2",
-      "title": "CosyVoice2-0.5B（阿里 FunAudioLLM）",
+      "title": "CosyVoice2-0.5B (FunAudioLLM)",
       "license": "Apache-2.0",
       "license_note": "",
       "used_by": [

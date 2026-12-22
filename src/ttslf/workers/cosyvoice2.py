@@ -39,8 +39,8 @@ def _voice_entries() -> Dict[str, Dict[str, str]]:
     default_wav = _SPEC.get("default_prompt_wav") or os.path.join(
         _repo_root(), "assets", "voices", "default_zh_female.wav"
     )
-    default_text = _SPEC.get("default_prompt_text") or "希望你以后能够做的比我还好呦。"
-    rows = _SPEC.get("voices") or [{"id": _DEFAULT_VOICE, "name": "默认女声（内置参考音频）"}]
+    default_text = _SPEC.get("default_prompt_text") or ""
+    rows = _SPEC.get("voices") or [{"id": _DEFAULT_VOICE, "name": "Default female voice (built-in reference audio)"}]
     out: Dict[str, Dict[str, str]] = {}
     for row in rows:
         if isinstance(row, str):
@@ -60,7 +60,7 @@ def _voice_entries() -> Dict[str, Dict[str, str]]:
         out[_DEFAULT_VOICE] = {
             "prompt_wav": default_wav,
             "prompt_text": default_text,
-            "name": "默认女声（内置参考音频）",
+            "name": "Default female voice (built-in reference audio)",
         }
     return out
 
@@ -203,7 +203,7 @@ def _canonical_voice(raw: str) -> str:
     v = (raw or "").strip()
     if not v or v.lower() in ("default", "auto"):
         return _DEFAULT_VOICE
-    if v in ("默认", "默认女声", "default_zh_female"):
+    if v in ("default", "default female", "default_zh_female"):
         return _DEFAULT_VOICE
     return v
 
