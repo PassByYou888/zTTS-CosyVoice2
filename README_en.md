@@ -1,175 +1,246 @@
 # zTTS-CosyVoice2
 
-**Standalone single-backend text-to-speech (TTS) project: Alibaba CosyVoice2-0.5B (PyTorch, Apache-2.0) + LingoFuse service + Pascal client demo + responsive WebUI / mobile web demo + text-file batch demo + Linux helper scripts.**
+**Standalone single-backend text-to-speech (TTS) project: CosyVoice2-0.5B (PyTorch, Apache-2.0) + LingoFuse service + Pascal client and CLI demo + responsive WebUI / mobile web demo + text-file batch synthesis demo + Linux helper scripts.**
 
-zTTS splits each TTS backend into an independently downloadable, runnable, and publishable open-source repository. This is the third project in the family: `zTTS-CosyVoice2`, containing only the CosyVoice2 backend. The model is downloaded by default from the dedicated ModelScope repository `PassByYou888/tts-lf-cosyvoice2`. The naming rule keeps `zTTS-*` for text-to-speech and `zASR-*` for speech-to-text; they are not mixed.
+The zTTS series splits every TTS backend into its own downloadable, runnable, independently published open-source repository. This is project 3 of the series: `zTTS-CosyVoice2`. It contains only the CosyVoice2 backend and downloads model weights by default from the dedicated ModelScope repository `PassByYou888/tts-lf-cosyvoice2`. The naming rule keeps `zTTS-*` for text-to-speech and `zASR-*` for speech-to-text; the two families are never mixed.
 
 ## Highlights
 
-- **Single-engine Python service**: `tts_lf_service.py` exposes LingoFuse App `TTS` (endpoint `ipc:tts`) with exactly one engine, `cosyvoice2`. Model loading and inference live in `src/ttslf/workers/cosyvoice2.py`.
-- **CosyVoice2-0.5B (PyTorch)**: 24 kHz WAV; ships with a built-in default reference voice `default_zh_female`, so typing text is enough; an advanced zero-shot path accepts `ref_audio` + `ref_text`. GPU recommended; CPU also works.
-- **Vendored upstream source**: `engines/CosyVoice/` (FunAudioLLM/CosyVoice, Apache-2.0, pinned commit `06becc8476ae40d1cb9afe8143e7311e650a301c`, 258 runtime files) is included in Git. Two small compatibility patches are applied: optional offline text frontend and ONNX Runtime CUDA detection with CPU fallback.
-- **Standard-library model downloader**: `download_models.py` follows `config/models.json` to fetch 12 files (4,073,955,322 bytes, about 3.8 GiB) from `PassByYou888/tts-lf-cosyvoice2`, with size checks, SHA256 verification, and `.part` resume.
-- **Pascal client and CLI demo (1514)**: `clients/pascal/` provides the client units; `demos/pascal/_1514_ZTTS_CosyVoice2_CLI/ztTTS_CosyVoice2_demo_cli.lpr` is adapted from `TTSPascal_Demo` into a 10-check single-backend self-test.
-- **Responsive WebUI / mobile demo (1515)**: `demos/web/_1515_ZTTS_CosyVoice2_WebUI/` lets desktop or phone browsers synthesize, play, and download WAV via LingoFuse HTTP Bridge `POST /TTS/tts.synthesize`.
-- **Text-file batch demo (1516)**: `demos/file_batch/_1516_ZTTS_CosyVoice2_FileReader/` reads a `.txt` file, synthesizes paragraph by paragraph, and writes numbered WAV files, `manifest.json`, and an offline `report.html`.
-- **Linux helpers**: `scripts/setup_linux.sh`, `scripts/run_selftest.sh`, `scripts/start_service.sh`, and `demos/web/.../start_web_demo.sh`. `config.py` translates the Windows `Scripts/python.exe` spelling to `bin/python` on POSIX automatically.
-- **Verified on 2026-12-22 (GPU 环境（CUDA）, Windows x64, GPU 环境（CUDA）)**: FPC 3.2.2 build OK; Pascal demo `10/10 PASS`; GPU and CPU self-tests `ok=true`; WebUI and file batch demos synthesized real audio; model check `1/1` (12/12 files); downloader sample download verified.
+- **Single-engine Python service:** `tts_lf_service.py` exposes LingoFuse App `TTS` (endpoint `ipc:tts`) and registers only the `cosyvoice2` engine. Model loading and synthesis are implemented in `src/ttslf/workers/cosyvoice2.py`.
+- **CosyVoice2-0.5B (PyTorch):** produces 24 kHz WAV. A built-in reference voice `default_zh_female` allows synthesis by typing text alone; an advanced zero-shot path accepts `ref_audio` + `ref_text`. GPU is recommended, and CPU also works.
+- **Vendored upstream source:** `engines/CosyVoice/` (FunAudioLLM/CosyVoice, Apache-2.0, pinned commit `06becc8476ae40d1cb9afe8143e7311e650a301c`, 258 runtime files) ships with the repository; no network clone is needed. Two small local compatibility patches are applied for the offline text frontend and ONNX Runtime CUDA detection.
+- **Standalone model downloader:** `download_models.py` uses only the Python standard library and fetches 12 files (4,073,955,322 bytes, about 3.8 GiB) from `PassByYou888/tts-lf-cosyvoice2` according to `config/models.json`, with size checks, SHA256 checks, and `.part` resume.
+- **Pascal client and CLI demo (1514):** `clients/pascal/` contains the client units; `demos/pascal/_1514_ZTTS_CosyVoice2_CLI/ztTTS_CosyVoice2_demo_cli.lpr` is adapted from `TTSPascal_Demo` into a 10-check single-backend self-test.
+- **Responsive WebUI / mobile web demo (1515):** `demos/web/_1515_ZTTS_CosyVoice2_WebUI/` lets desktop or mobile browsers synthesize, play, and download WAV through LingoFuse HTTP Bridge `POST /TTS/tts.synthesize`. It includes a three-step beginner guide and a note that the first load takes 1-2 minutes.
+- **Text-file batch synthesis demo (1516):** `demos/file_batch/_1516_ZTTS_CosyVoice2_FileReader/` reads a `.txt` file, synthesizes each paragraph, and writes numbered WAV files, `manifest.json`, and an offline `report.html` with audio players.
+- **Linux support:** the same Python service and demos include `scripts/setup_linux.sh`, `scripts/run_selftest.sh`, `scripts/start_service.sh`, and `demos/web/.../start_web_demo.sh`; `config.py` automatically adapts `Scripts/python.exe` to `bin/python`.
+- **Verified on Windows x64:** FPC 3.2.2 build succeeds; the Pascal demo reports `10/10 PASS`; both CPU and CUDA self-tests report `ok=true`; WebUI and file-batch demos synthesize real audio; model verification reports `1/1` model (12/12 files); downloader sample download passes verification.
 
-## CPU and GPU
+## Can it run on CPU and GPU?
 
-- **CPU: works.** `device` defaults to `auto` and falls back to CPU when CUDA is unavailable; `device=cpu` forces CPU and hides CUDA before `torch` is imported. Measured CPU self-test: `ok=true`, 5.4 s audio, synth 14.625 s, RTF 2.708.
-- **GPU: recommended and verified.** On GPU 环境（CUDA） (GPU 环境（CUDA）, CUDA 12.6 driver, `torch 2.6.0+cu124`): GPU self-test `ok=true`, 6.4 s audio, synth 10.471 s, RTF 1.636; Pascal CLI 9.56 s audio, synth 15.35 s, RTF 1.61; warm WebUI 14.72 s audio, synth 19.81 s, RTF 1.346.
-- Full installation details and troubleshooting: [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md) (Chinese).
+- **CPU: yes.** `device` in `config/service.json` defaults to `auto`, which falls back to CPU when CUDA is unavailable. Setting `device` to `cpu` forces CPU and hides CUDA before `torch` is imported. CPU self-tests pass with `ok=true`.
+- **GPU: recommended and verified.** Set `device` to `cuda` or `gpu` to require CUDA; the worker reports a clear error if CUDA is unavailable. With CUDA available and `torch 2.6.0+cu124`, GPU self-tests pass with `ok=true`, and the Pascal and WebUI demos synthesize real audio.
+- Detailed installation steps, dependencies, and troubleshooting are in [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md).
 
 ## Python dependencies
 
-Three separate layers:
+The repository uses three separate Python environments. Do not mix them into one environment.
 
-1. **Control process and tools** (`tts_lf_service.py`, `src/ttslf/`, downloader, WebUI server, file batch): Python 3.10+ (tested 3.14.7), standard library + vendored LingoFuse binding only.
-2. **CosyVoice2 worker**: Python 3.11 (tested 3.11.18). Install `torch==2.6.0` and `torchaudio==2.6.0` first (CPU or CUDA 12.4 wheels), then `requirements/engine-cosyvoice2-py311.txt` (transformers 4.51.3, diffusers 0.29.0, conformer 0.3.2, librosa 0.10.2, soundfile 0.12.1, HyperPyYAML 1.2.3, onnxruntime 1.18.0, etc.). `engines/CosyVoice` is vendored; do not `pip install cosyvoice`.
-3. **LingoFuse HTTP Bridge**: Flask and requests in the control Python (tested Flask 3.1.3, requests 2.34.2). The Pascal demo does not need them.
+1. **Control process and tool scripts** (`tts_lf_service.py`, `src/ttslf/`, `scripts/download_models.py`, `serve_web_demo.py`, `text_file_demo.py`): Python 3.10+ (tested with 3.14.7), standard library plus the vendored `vendor/lingofuse` binding. No third-party packages are required.
+2. **CosyVoice2 worker inference environment** (`src/ttslf/workers/cosyvoice2.py`): Python 3.11 (tested with 3.11.18). Install `torch==2.6.0` and `torchaudio==2.6.0` first (CPU or CUDA 12.4 wheels), then install the pinned core packages in `requirements/engine-cosyvoice2-py311.txt`:
+   - Model and inference: `transformers==4.51.3`, `tokenizers==0.21.4`, `diffusers==0.29.0`, `conformer==0.3.2`, `x-transformers==2.11.24`, `lightning==2.2.4`, `einops==0.8.2`, `wetext==0.0.4`.
+   - Audio and numeric: `librosa==0.10.2`, `soundfile==0.12.1`, `numpy==1.26.4`, `scipy==1.17.1`, `pyworld==0.3.5`, `matplotlib==3.11.2`.
+   - Configuration and runtime: `HyperPyYAML==1.2.3`, `hydra-core==1.3.2`, `omegaconf==2.3.0`, `onnx==1.16.0`, `onnxruntime==1.18.0` (use `onnxruntime-gpu==1.18.0` on Linux GPU), `openai-whisper==20231117`, `modelscope==1.40.3`, `fastapi==0.115.6`, `uvicorn==0.30.0`.
+   - `engines/CosyVoice` is already vendored, so **`pip install cosyvoice` is not needed**, and the wetext/ttsfrd text frontend is not downloaded at runtime (default `text_frontend=none`).
+3. **LingoFuse HTTP Bridge:** install `flask` and `requests` in the control-process Python (tested with Flask 3.1.3 and requests 2.34.2). The Pascal demo does not need Flask or requests.
+
+CPU and GPU worker installation commands:
 
 ```powershell
-# CPU
-& "$env:TTS_LAB_ROOT\envs\cosyvoice\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-& "$env:TTS_LAB_ROOT\envs\cosyvoice\Scripts\python.exe" -m pip install -r requirements\engine-cosyvoice2-py311.txt
+# CPU worker
+& "%TTS_LAB_ROOT%\envs\cosyvoice\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+& "%TTS_LAB_ROOT%\envs\cosyvoice\Scripts\python.exe" -m pip install -r requirements\engine-cosyvoice2-py311.txt
 
-# GPU (CUDA 12.4 wheels)
-& "$env:TTS_LAB_ROOT\envs\cosyvoice\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
-& "$env:TTS_LAB_ROOT\envs\cosyvoice\Scripts\python.exe" -m pip install -r requirements\engine-cosyvoice2-py311.txt
+# GPU worker (CUDA 12.4 wheel; then set "device": "cuda" in config\service.json, or keep auto)
+& "%TTS_LAB_ROOT%\envs\cosyvoice\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+& "%TTS_LAB_ROOT%\envs\cosyvoice\Scripts\python.exe" -m pip install -r requirements\engine-cosyvoice2-py311.txt
 ```
 
-## Model download
+## Where are the models downloaded from?
 
-- Default ModelScope repository: https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice2
+- Dedicated ModelScope repository (default download source): https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice2
 - Upstream ModelScope: https://www.modelscope.cn/models/iic/CosyVoice2-0.5B ; HuggingFace: https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B
-- 12 files, about 3.8 GiB: `llm.pt`, `flow.pt`, `hift.pt`, `speech_tokenizer_v2.onnx`, `campplus.onnx`, `cosyvoice2.yaml`, plus `CosyVoice-BlankEN/model.safetensors`, `config.json`, `generation_config.json`, `tokenizer_config.json`, `vocab.json`, and `merges.txt`. Exact sizes and SHA256 values are in `config/models.json`.
+- 12 runtime files, about 3.8 GiB: `llm.pt`, `flow.pt`, `hift.pt`, `speech_tokenizer_v2.onnx`, `campplus.onnx`, `cosyvoice2.yaml`, and `CosyVoice-BlankEN/` files `model.safetensors`, `config.json`, `generation_config.json`, `tokenizer_config.json`, `vocab.json`, `merges.txt`. Exact sizes and SHA256 values are recorded in `config/models.json`.
+- Download and verify:
 
 ```powershell
-$env:TTS_LAB_ROOT = '<tts-workspace>'
+$env:TTS_LAB_ROOT = (Join-Path (Get-Location) 'data')
 python scripts\download_models.py --hash --model cosyvoice2
 python scripts\download_models.py --check --hash --model cosyvoice2
 ```
 
-Expected result: `模型完整 1 / 1，缺失文件 0，异常文件 0`. Model weights are not committed to Git. See [`docs/MODELS.md`](docs/MODELS.md) for details.
+Expected result: `1 / 1 models complete, 0 missing files, 0 abnormal files`. Model weights are not committed to Git; see [`docs/MODELS.md`](docs/MODELS.md) and `THIRD_PARTY_NOTICES.md` for details and licenses.
 
 ## Quick start (Windows x64)
 
+### 1. Prepare the data root
+
+The service uses `TTS_LAB_ROOT` as the data root for the worker virtual environment, models, and output files. If it is not set, the default is `<repository>\data`. The examples below use a `data` folder inside the repository:
+
 ```powershell
-cd <repo>
-$env:TTS_LAB_ROOT = '<tts-workspace>'
+cd <repository>
+$env:TTS_LAB_ROOT = (Join-Path (Get-Location) 'data')
 $env:TTS_LF_PYTHON = '<Python>\python.exe'
+```
 
-# 1) Check config and run an in-process self-test (does not occupy ipc:tts)
+### 2. Prepare the worker environment and download the model
+
+```powershell
+<Python>\python.exe -m venv "$env:TTS_LAB_ROOT\envs\cosyvoice"
+& "$env:TTS_LAB_ROOT\envs\cosyvoice\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+& "$env:TTS_LAB_ROOT\envs\cosyvoice\Scripts\python.exe" -m pip install -r requirements\engine-cosyvoice2-py311.txt
+python scripts\download_models.py --hash --model cosyvoice2
+python scripts\download_models.py --check --hash --model cosyvoice2
+```
+
+In `config\service.json`, the engine `python` defaults to `${TTS_LAB_ROOT}\envs\cosyvoice\Scripts\python.exe`; on Linux it is automatically translated to `bin/python`. Change it if your virtual environment is elsewhere.
+
+### 3. Check and start the service
+
+```powershell
 python -X utf8 tts_lf_service.py --engines
-python -X utf8 tts_lf_service.py --selftest --engine cosyvoice2 --text "你好，这是 zTTS-CosyVoice2 的自检合成。"
+python -X utf8 tts_lf_service.py --selftest --engine cosyvoice2 --text "Hello, this is the zTTS-CosyVoice2 self-test."
+python -X utf8 tts_lf_service.py --endpoint ipc:tts
+```
 
-# 2) One-command WebUI demo (starts service + HTTP Bridge + Web server)
+`--engines` should show exactly one engine, `cosyvoice2`, with `python_ok=true` and `model_ok=true`. `--selftest` prints JSON directly and does not occupy `ipc:tts`; the resident service occupies `ipc:tts`, so only one service instance can run at a time.
+
+### 4. Start the WebUI / mobile demo in one command
+
+```powershell
 python -m pip install flask requests
 powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <lingofuse-root>\Binary
 powershell -ExecutionPolicy Bypass -File demos\web\_1515_ZTTS_CosyVoice2_WebUI\start_web_demo.ps1
 ```
 
-Open `http://127.0.0.1:8092/` on the PC, or `http://<LAN-IP>:8092/` on a phone in the same Wi-Fi. The first request loads the model and can take 1–2 minutes; later requests typically take 8–22 seconds. Stop with the same script plus `-Stop`.
+Default ports: Bridge `8081`, WebUI `8092`. To stop, append `-Stop` to the same command. See `docs/BUILD_AND_RUN.md` for manual startup steps.
 
-### Text-file batch demo (1516)
+### 5. Run the text-file batch demo
 
 ```powershell
 python -X utf8 demos\file_batch\_1516_ZTTS_CosyVoice2_FileReader\text_file_demo.py `
-  --file demos\file_batch\_1516_ZTTS_CosyVoice2_FileReader\sample_zh.txt `
-  --out-dir <tts-workspace>\out\file_demo_1516 --title "zTTS-CosyVoice2 file demo"
+  --file demos\file_batch\_1516_ZTTS_CosyVoice2_FileReader\sample_en.txt `
+  --out-dir <data-root>\out\file_demo_1516 --title "zTTS-CosyVoice2 File Batch Demo"
 ```
 
-### Pascal CLI demo (1514, Windows x64)
+Open `report.html` in the output directory to listen to and download the generated WAV files. See `demos/file_batch/_1516_ZTTS_CosyVoice2_FileReader/README.md`.
+
+### 6. Prepare LingoFuse native DLLs and build the Pascal demo
+
+The Pascal side needs four LingoFuse native DLLs (`LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll`, and `mimalloc-redirect.dll`). They are not distributed in the Git repository:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <lingofuse-root>\Binary
 powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
-$env:TTS_LAB_ROOT = '<tts-workspace>'
-$env:TTS_LF_PYTHON = '<Python>\python.exe'
-.\demos\pascal\Binary\_1514_ZTTS_CosyVoice2_CLI.exe --auto
 ```
 
-Build requires FPC 3.2.2, the Z core Pascal units, and the LingoFuse Pascal binding. `--auto` launches the service, runs 10 checks, and stops it; the first model load is covered by a 300-second startup timeout. Measured result: `10/10 PASS`.
+Building requires Lazarus 4.8 / FPC 3.2.2 (`<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe`), the Z core Pascal units (`<core-lib>` or `<workspace>\rootlink`), and the LingoFuse Pascal bindings (`<lingofuse-root>\pascal` or `<workspace>\rootlink\LingoFuse\pascal`). Full instructions are in [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md).
+
+### 7. Run the Pascal demo
+
+```powershell
+$env:TTS_LAB_ROOT = '<data-root>'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
+.\demos\pascal\Binary\_1514_ZTTS_CosyVoice2_CLI.exe --auto
+.\demos\pascal\Binary\_1514_ZTTS_CosyVoice2_CLI.exe --synth --engine=cosyvoice2 --text="Hello, world."
+```
+
+`--auto` starts the single-engine service, runs 10 checks, and stops the service. Results are written to `demos\pascal\Binary\_1514_ZTTS_CosyVoice2_CLI_result.json` and `_run.log`. Expected result: `RESULT: 10/10 PASS` (exit 0). The first model load takes about 80-100 seconds; the Pascal startup wait timeout is set to 300 seconds.
 
 ## Linux quick start
 
 ```bash
-cd <repo>
+cd <repository>
 export TTS_LAB_ROOT="$HOME/TTS_Lab"
-bash scripts/setup_linux.sh            # CPU PyTorch by default; use --cuda for CUDA 12.4
-python3 -m pip install flask requests  # control Python for HTTP Bridge
-bash scripts/run_selftest.sh
+bash scripts/setup_linux.sh            # CPU PyTorch by default; use --cuda for NVIDIA GPUs
+python3 -m pip install flask requests  # control process for the HTTP Bridge
+bash scripts/run_selftest.sh           # self-test
 bash demos/web/_1515_ZTTS_CosyVoice2_WebUI/start_web_demo.sh
 ```
 
-Stop WebUI with `bash demos/web/_1515_ZTTS_CosyVoice2_WebUI/start_web_demo.sh --stop`. The delivered test record was collected on Windows x64; Linux scripts and path adaptation are provided but were not re-run on a Linux machine in this delivery. Starting `ipc:tts` on Linux requires the platform build of LingoFuse; without it, use `scripts/run_selftest.sh` to verify the model inference path.
+- Stop WebUI: `bash demos/web/_1515_ZTTS_CosyVoice2_WebUI/start_web_demo.sh --stop`.
+- Note: the full GPU/CPU/Pascal/WebUI/file-batch verification was performed on Windows x64. Linux scripts, path adaptation, and dependency commands are provided but have not yet been re-run on a physical Linux machine. Starting the `ipc:tts` service on Linux requires the corresponding LingoFuse native library; without it, use `bash scripts/run_selftest.sh` to verify model inference.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
   P["Pascal CLI 1514"] -->|"LingoFuse ipc:tts (App TTS)"| S["tts_lf_service.py (Python control process)"]
-  W["WebUI 1515 (desktop / mobile)"] --> H["serve_web_demo.py :8092"]
-  F["File Batch 1516 (text_file_demo.py)"] -->|"POST /TTS/tts.synthesize"| B["LingoFuse HTTP Bridge :8081"]
+  W["WebUI 1515 (desktop / mobile browser)"] --> H["serve_web_demo.py :8092"]
+  F["File Batch 1516 (text_file_demo.py)"] -->|"POST /TTS/tts.synthesize"| B["LingoFuse HTTP Bridge :8081 (vendor/lingofuse/bridge.py)"]
   H -->|"POST /TTS/tts.synthesize"| B
   B --> S
-  S --> C["worker: cosyvoice2.py (Python 3.11 + PyTorch)"]
-  C --> D["engines/CosyVoice (vendored upstream)"]
-  C --> E["models/cosyvoice2 (12 files, ~3.8 GiB)"]
+  S --> C["worker: cosyvoice2.py (Python 3.11 + PyTorch, GPU recommended / CPU supported)"]
+  C --> D["engines/CosyVoice (vendored upstream source)"]
+  C --> E["models/cosyvoice2 (CosyVoice2-0.5B, 12 files, about 3.8 GiB)"]
   C --> O["WAV output (24 kHz)"]
 ```
 
-## Verified results (2026-12-22, GPU 环境（CUDA）, Windows x64 + GPU 环境（CUDA）)
+## Repository layout
 
-- Pascal demo 10/10 PASS: 9.56 s WAV (24 kHz, 917,840 B), synth 15.35 s, RTF 1.61.
-- GPU self-test: 6.4 s audio, synth 10.471 s, RTF 1.636.
-- CPU self-test: 5.4 s audio, synth 14.625 s, RTF 2.708.
-- Custom reference audio (`ref_audio` + `ref_text`): 4.56 s audio, synth 8.468 s, RTF 1.857, reference 3.48 s.
-- WebUI: first request 99.6 s including model load, 14.52 s WAV (synth 22.787 s, RTF 1.569, 1,394,000 B); warm 14.72 s WAV (synth 19.81 s, RTF 1.346, 1,413,200 B).
-- File batch: 3/3 segments, 53.5 s total; RTF 1.47 / 1.34 / 1.40.
-- Model check: `1/1` complete, 0 missing, 0 corrupted; downloader sample verified against the ModelScope repository.
-- Evidence files are under `source-data/demo/`.
+- `tts_lf_service.py`: service entry point (`--info`, `--engines`, `--selftest --engine cosyvoice2`, resident service).
+- `src/ttslf/`: service configuration, engine management, LingoFuse transport, protocol, and the single worker `workers/cosyvoice2.py`.
+- `engines/CosyVoice/`: vendored FunAudioLLM/CosyVoice upstream source (Apache-2.0, 258 files, with two local patches in `cosyvoice/cli/frontend.py`).
+- `assets/voices/default_zh_female.wav`: bundled default reference audio (about 3.48 seconds).
+- `config/models.json`: CosyVoice2-0.5B model manifest (12 files, sizes and SHA256 values, source `PassByYou888/tts-lf-cosyvoice2`).
+- `config/service.json`: service configuration for the single engine `cosyvoice2` (`device` defaults to `auto`; can be set to `cuda` or `cpu`).
+- `download_models.py`, `scripts/download_models.py`: model downloader and verifier.
+- `vendor/lingofuse/`: LingoFuse Python binding and HTTP Bridge (MIT; used by the service process and WebUI to call the native library).
+- `clients/pascal/`: Pascal client units (`TTS.Client.pas`, `TTS.Service.Manager.pas`, and other units plus the LingoFuse binding).
+- `demos/pascal/_1514_ZTTS_CosyVoice2_CLI/`: Pascal CLI demo source; build output goes to `demos/pascal/Binary/` (exe/dll ignored by `.gitignore`).
+- `demos/web/_1515_ZTTS_CosyVoice2_WebUI/`: responsive WebUI / mobile web demo (`index.html`, `serve_web_demo.py`, `start_web_demo.ps1`, `start_web_demo.sh`).
+- `demos/file_batch/_1516_ZTTS_CosyVoice2_FileReader/`: text-file batch synthesis demo (`text_file_demo.py`, `sample_en.txt`).
+- `demos/screenshots/`: real running screenshots (JPG, embedded at the bottom of this README).
+- `scripts/`: Windows PowerShell and Linux Bash scripts for setup, startup, self-test, and download.
+- `requirements/engine-cosyvoice2-py311.txt`: pinned worker dependencies.
+- `source-data/demo/`: sanitized run evidence (Pascal result/log, CPU/GPU self-test JSON, file-batch report and manifest, model check, screenshot manifest).
+- `docs/`: dependency, model, demo, build/run, and API documentation.
+- `LICENSES/`, `THIRD_PARTY_NOTICES.md`, `LICENSE`: licenses and third-party notices.
 
-## Scope and limitations
+## Verification notes (Windows x64)
 
-- GPU, CPU, Pascal, WebUI, and file batch were measured on Windows x64 (GPU 环境（CUDA）). Linux scripts are provided but not re-tested on Linux here; macOS/ARM are unverified.
-- Only the CosyVoice2-0.5B backend is included. No native desktop GUI; use the Pascal CLI, responsive WebUI, or batch demo.
-- First model load takes about 80–100 seconds; `fp16=false` by default for stability on older GPUs such as NVIDIA GPU.
-- Model weights, LingoFuse native runtime binaries, FPC, and Z core units are not committed to Git.
-- Custom reference audio is an advanced API path and is intentionally not exposed in the beginner WebUI; users are responsible for audio authorization and compliance.
+- **Pascal demo:** `10/10 PASS`, exit 0, covering service start/attach, connect, `tts.info`, `tts.list_engines`, `tts.list_voices`, CosyVoice2 synthesis with RIFF/WAVE validation, unknown-engine error, empty-text error, worker ready, and service stop.
+- **Service self-tests:** CPU (`device=cpu`) and CUDA (`device=cuda`) both pass with `ok=true`; the latest sanitized JSON evidence is in `source-data/demo/`.
+- **WebUI demo:** `/api/health` returns `ok=true` and Bridge HTTP 200; desktop and mobile screenshots are captured from real synthesis runs, with output around 24 kHz WAV and RTF below 2.0 after warm-up.
+- **File batch demo:** the English sample file synthesizes all 3 segments successfully, producing 3 WAV files, `manifest.json`, and `report.html`; see `source-data/demo/`.
+- **Model check:** `download_models.py --check --hash --model cosyvoice2` reports `1 / 1 models complete, 0 missing files, 0 abnormal files` (12/12 files). A small two-file sample download from the dedicated ModelScope repository passes verification.
+- Evidence files live in `source-data/demo/`; the screenshot manifest is `source-data/demo/screenshots_manifest.json`.
+
+## Models and upstream
+
+- Model: CosyVoice2-0.5B (FunAudioLLM, Apache-2.0); upstream code https://github.com/FunAudioLLM/CosyVoice.
+- Dedicated ModelScope repository: https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice2 (the default download source for this repository; it only mirrors the upstream model and claims no additional copyright over the third-party weights).
+- This repository is extracted from the single-backend runtime of TTS-LF (version 0.1.0), keeping only the service, worker, vendored upstream source, model manifest, and configuration required by CosyVoice2. The Pascal demo source is adapted from the author's `TTSPascal_Demo`; the WebUI and file-batch demos were added for this repository.
+
+## Known scope
+
+- GPU, CPU, Pascal, WebUI, and file-batch flows are verified on Windows x64; Linux scripts and path adaptation are provided but not re-tested on a Linux machine; macOS/ARM is untested.
+- Only the CosyVoice2-0.5B backend is included; other TTS engines are not included.
+- There is no native desktop GUI; the project provides a Pascal CLI demo, a responsive WebUI, and a text-file batch demo.
+- Default `device=auto`; `fp16=false` (stability first on older cards). The first model load takes about 80-100 seconds, and random sampling can slightly vary durations and RTF.
+- Model weights, LingoFuse native runtimes, FPC, and Z core source are not distributed in Git; `engines/CosyVoice` is vendored upstream source (Apache-2.0).
+- Custom reference audio (zero-shot cloning) is provided only as an advanced API capability and is not exposed in the beginner WebUI; users must ensure they have the rights to use reference audio and comply with applicable regulations.
 
 ## Documentation
 
-- [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md) — dependency layers, CPU/GPU, Linux notes, troubleshooting (Chinese).
-- [`docs/MODELS.md`](docs/MODELS.md) — model repository, file list, SHA256, default voice (Chinese).
-- [`docs/DEMOS.md`](docs/DEMOS.md) — demos 1514 / 1515 / 1516 overview (Chinese).
-- [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) — Windows and Linux build/run guide (Chinese).
-- [`docs/API.md`](docs/API.md) — API fields and error codes (Chinese).
-- [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md) — verified platform matrix.
-- [`llms.txt`](llms.txt) — compact machine-friendly index.
+- [`docs/DEPENDENCIES.md`](docs/DEPENDENCIES.md): three-layer Python dependencies, CPU/GPU support, installation, Linux notes, and troubleshooting.
+- [`docs/MODELS.md`](docs/MODELS.md): model repository, 12-file manifest, SHA256 values, download verification, and built-in reference voice.
+- [`docs/DEMOS.md`](docs/DEMOS.md): flow, startup, and verification of demos 1514, 1515, and 1516.
+- [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md): Windows and Linux build from scratch, service startup, Pascal build, and run steps.
+- [`docs/API.md`](docs/API.md): LingoFuse APIs, HTTP Bridge routes, request fields, and error codes.
+- [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md): verified platform and compiler scope.
+- [`demos/README.md`](demos/README.md): demo overview and entry points.
 
 ## License
 
-- Project code and docs: Apache-2.0 (`LICENSE`).
-- Third-party source, model weights, and dependencies: see `THIRD_PARTY_NOTICES.md` and `LICENSES/`.
+- Project-owned code and documentation: Apache-2.0, see `LICENSE`.
+- Third-party source, model weights, and dependency licenses: see `THIRD_PARTY_NOTICES.md` and `LICENSES/`.
 
 ## Demo screenshots
 
-### 1514 · Pascal CLI 10/10 PASS output
+### 1514 - Pascal CLI 10/10 PASS output
 
 ![Pascal CLI 10/10 PASS](demos/screenshots/1514_pascal_cli.jpg)
 
-### 1515 · WebUI desktop (LingoFuse HTTP Bridge → ipc:tts)
+### 1515 - WebUI desktop (LingoFuse HTTP Bridge to ipc:tts)
 
 ![WebUI desktop](demos/screenshots/1515_webui_desktop.jpg)
 
-### 1515 · WebUI narrow / mobile layout
+### 1515 - WebUI narrow / mobile layout
 
-![WebUI mobile](demos/screenshots/1515_webui_mobile.jpg)
+![WebUI mobile layout](demos/screenshots/1515_webui_mobile.jpg)
 
-### 1516 · Text-file batch report (report.html)
+### 1516 - Text-file batch synthesis report (report.html)
 
 ![File batch report](demos/screenshots/1516_file_batch.jpg)
 
@@ -190,3 +261,15 @@ Classified by source files:
 - Code files: 232
 - Language breakdown: Python 40,793 (84.9%); Pascal 5,182 (10.8%); Shell/Bat/PS 1,615 (3.4%); HTML/CSS 480 (1.0%)
 - Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+
+---
+
+## Hypothetical AI Regeneration Cost Estimate
+
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and an average of 1.5 failed attempts (1 success + 1.5 failed retries = 2.5 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+
+- Source size: about 734,836 tokens (estimated at 3.34 characters/token)
+- Estimated token consumption: about 9,185,450 input tokens, about 3,674,180 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥182 ($25.62)
+- Claude (Claude Sonnet 5.5/5.6): about ¥391 ($55.11)
+- GPT (GPT-6.2 Sol): about ¥391 ($55.11)
