@@ -109,6 +109,8 @@ Requires FPC 3.2.2 (`<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe`), the Z core 
 powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 ```
 
+> Pascal Make: the .lpi project is generated/corrected by `demos\pascal\pmmake.pms`; build with `pmmake demos\pascal\pmmake.pms --build --mode=Release` (Z core units must be on the global FPC path).
+
 This produces `demos\pascal\Binary\_1514_ZTTS_CosyVoice2_CLI.exe` and copies the four DLLs from `deploy\` next to the exe. If tool directories differ, pass `-Fpc`, `-ZCoreDir`, `-LingoFusePascalDir`, or `-Out`.
 
 ### 5.3 Run
