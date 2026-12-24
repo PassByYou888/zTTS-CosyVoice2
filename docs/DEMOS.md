@@ -37,3 +37,12 @@ The four JPGs are captured from real running services and demo pages with headle
 - `1515_webui_desktop.jpg`
 - `1515_webui_mobile.jpg`
 - `1516_file_batch.jpg`
+## Lazarus GUI demos (5)
+
+- `_1610_ZTTS_CosyVoice2_Studio` (Speaker Studio): Single-sentence voice workbench: type text, choose a voice, drag the speed slider, then synthesize, play the WAV, or open the output folder. Click path: type/keep sample text -> pick voice and speed -> [Synthesize & Play] -> [Play] / [Open Folder]. Auto: synthesizes the sample text through the same flow and writes result, log and screenshot.
+- `_1611_ZTTS_CosyVoice2_Presets` (Preset Generator): Six built-in dubbing scenes (Product Launch, Tech News, Bedtime Story, Short Video Hook, Customer Greeting, Teaching Snippet); switching a scene fills editable copy and generates in one click. Click path: pick a scene on the left -> pick voice and speed -> edit copy on the right -> [Generate Local Dub] -> [Play Last Result] / [Open Output Folder]. Auto: selects the first preset and generates it.
+- `_1612_ZTTS_CosyVoice2_Batch` (Batch Reader): Multi-line batch synthesis: each line becomes its own WAV; queue and log update live on the right. Click path: one line per item on the left -> pick voice and speed -> [Start Batch Synthesis] -> watch queue/log -> [Play Last] / [Open Output Folder]. Auto: runs the built-in sample queue.
+- `_1613_ZTTS_CosyVoice2_Voices` (Voice Preview Room): Lists all voices exposed by the engine (default marked) and previews each voice with details. Click path: pick a voice on the left -> edit sample text on the right -> [Preview Selected Voice] -> [Play Last Preview] / [Open Output Folder]. Auto: previews the default voice once.
+- `_1614_ZTTS_CosyVoice2_Diag` (Service Diagnostics): Eight end-to-end checks against the repository LingoFuse service (service_ready, client_connect, ping, tts_info, engine_present, list_voices, synth_roundtrip, engine_ready). Click path: [Run All Checks] -> review PASS/FAIL on the left -> service info on the right -> optional [Ping Service]. Auto: runs all 8 checks and writes result, log and screenshot.
+
+All GUI forms use complete `.lfm` design files + `.pas` event/business units, body text >= 12pt, and state purpose and click path inside the window. See `demos/pascal/README.md` for run/build commands and `demos/pascal/LEDGER.md` for the id ledger.
