@@ -35,19 +35,23 @@ powershell -ExecutionPolicy Bypass -File scripts\build_pascal_demo.ps1
 - Before running, make sure `ipc:tts` is not occupied by another TTS service (including an older multi-engine TTS-LF service); otherwise `--auto` may attach to the old service or receive an old engine list.
 - Verified on Windows x64 only; Linux Delphi/FPC builds are untested.
 
-## Lazarus GUI demos (5)
-Besides the CLI self-test, this repository ships five standalone Lazarus / FPC (LCL) desktop GUI demos following the standard Z Windows UI process:
-- Every form is a real `.lfm` design file paired with a `.pas` unit that contains only event handlers and business logic; standard LCL controls are never batch-created in code.
-- Body text is >= 12pt and each window states its purpose and click path at the top.
-- All five programs share `demos\pascal\common\TTSGui.Core.pas` (service manager / synthesis wrapper) and talk to the single `cosyvoice2` engine through the same LingoFuse `ipc:tts` protocol.
-- Sources and Lazarus projects live under `demos\pascal\_<id>_...\`; executables are built into `demos\pascal\Binary\` and need the four LingoFuse native DLLs beside them.
-- Each program supports `--auto` (run automatically and write `_result.json` / `_run.log`) and `--shot` (capture the window to `_screen.png` in the project folder).
+## Lazarus + FPC native GUI demos (8, distinct showcase themes)
 
-- **1610 `_1610_ZTTS_CosyVoice2_Studio`** — Purpose: Single-sentence voice workbench: type text, choose a voice, drag the speed slider, then synthesize, play the WAV, or open the output folder. Click path: type/keep sample text -> pick voice and speed -> [Synthesize & Play] -> [Play] / [Open Folder] Auto mode: synthesizes the sample text through the same flow and writes result, log and screenshot
-- **1611 `_1611_ZTTS_CosyVoice2_Presets`** — Purpose: Six built-in dubbing scenes (Product Launch, Tech News, Bedtime Story, Short Video Hook, Customer Greeting, Teaching Snippet); switching a scene fills editable copy and generates in one click. Click path: pick a scene on the left -> pick voice and speed -> edit copy on the right -> [Generate Local Dub] -> [Play Last Result] / [Open Output Folder] Auto mode: selects the first preset and generates it
-- **1612 `_1612_ZTTS_CosyVoice2_Batch`** — Purpose: Multi-line batch synthesis: each line becomes its own WAV; queue and log update live on the right. Click path: one line per item on the left -> pick voice and speed -> [Start Batch Synthesis] -> watch queue/log -> [Play Last] / [Open Output Folder] Auto mode: runs the built-in sample queue
-- **1613 `_1613_ZTTS_CosyVoice2_Voices`** — Purpose: Lists all voices exposed by the engine (default marked) and previews each voice with details. Click path: pick a voice on the left -> edit sample text on the right -> [Preview Selected Voice] -> [Play Last Preview] / [Open Output Folder] Auto mode: previews the default voice once
-- **1614 `_1614_ZTTS_CosyVoice2_Diag`** — Purpose: Eight end-to-end checks against the repository LingoFuse service (service_ready, client_connect, ping, tts_info, engine_present, list_voices, synth_roundtrip, engine_ready). Click path: [Run All Checks] -> review PASS/FAIL on the left -> service info on the right -> optional [Ping Service] Auto mode: runs all 8 checks and writes result, log and screenshot
+Besides the CLI self-test, this repository ships eight standalone Lazarus / FPC (LCL) desktop GUI demos built around the **CosyVoice CloneLab** theme.
+
+- All eight share one LingoFuse `TTS` / `ipc:tts` endpoint, `TTSGui.Core.pas`, and the same `.lfm` + `.pas` development route, while each has its own palette, gradient header artwork, layout and workflow: 5 core workbenches (Studio / Presets / Batch / Voices / Diag) plus 3 showcase roles for this repository (Story, Duel, PhrasePad).
+- Every form is a complete `.lfm` design file paired with a `.pas` unit holding only event handlers and business logic; `.lfm` and `.pas` are text-edited, then compiled, run, screenshotted and refined without an IDE designer and without batch-creating standard controls at runtime.
+- Body text is >= 12pt; each window states brand, purpose and click path at the top; user-visible paths show file names only.
+- Sources and Lazarus projects live under `demos\pascal\_<id>_...\`; executables are built into `demos\pascal\Binary\`. Each supports `--auto` (writes `_result.json` / `_run.log`) and `--shot` (`_screen.png`).
+
+- **`_1610_ZTTS_CosyVoice2_Studio`** — Clone Dubbing Desk / 克隆配音工作台: Single-sentence voice workbench Click path: edit text -> pick voice/speed -> [Synthesize & Play] -> [Play] / [Open Folder]. Auto: --auto synthesizes the first sample and writes result/log/screenshot.
+- **`_1611_ZTTS_CosyVoice2_Presets`** — Dubbing Cards / 配音风格卡: Scene preset deck Click path: pick preset -> edit copy -> pick voice/speed -> [Generate Local Dub] -> [Play Last] / [Open Folder]. Auto: --auto loads the first scene and generates it.
+- **`_1612_ZTTS_CosyVoice2_Batch`** — Episode Queue / 长剧集队列: Batch reading queue Click path: one line per item -> pick voice/speed -> [Start Batch Synthesis] -> queue/log -> [Play Last] / [Open Folder]. Auto: --auto runs the built-in queue.
+- **`_1613_ZTTS_CosyVoice2_Voices`** — Voice Closet / 声音衣橱: Voice audition room Click path: pick voice -> edit audition sample -> [Preview Selected Voice] -> [Play Last] / [Open Folder]. Auto: --auto auditions the default voice.
+- **`_1614_ZTTS_CosyVoice2_Diag`** — Engine Console / 引擎控制台: Engine health station Click path: [Run All Checks] -> inspect PASS/FAIL and service info -> optional [Ping]. Auto: --auto runs all 8 checks and screenshots the report.
+- **`_1646_ZTTS_CosyVoice2_Story`** — Dubbing Timeline / 分镜配音时间线: Storyboard sequencer Click path: edit script with [Scene] separators -> [Split Scenes] -> [Render All Scenes] -> review timeline/log. Auto: --auto splits and renders three sample scenes.
+- **`_1647_ZTTS_CosyVoice2_Duel`** — Clone Duel / 双声克隆对决: A/B voice duel Click path: pick voice A and B -> edit the shared line -> [Start A/B Duel] -> [Play A] / [Play B]. Auto: --auto runs both sides A then B.
+- **`_1648_ZTTS_CosyVoice2_PhrasePad`** — Dubbing Phraseboard / 配音词库板: Phrase palette Click path: click phrase tiles -> edit paragraph -> pick voice/speed -> [Synthesize Paragraph] -> play. Auto: --auto joins two phrases and synthesizes them.
 
 ### Run examples
 
@@ -59,6 +63,9 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'
 .\demos\pascal\Binary\_1612_ZTTS_CosyVoice2_Batch.exe --auto --shot
 .\demos\pascal\Binary\_1613_ZTTS_CosyVoice2_Voices.exe --auto --shot
 .\demos\pascal\Binary\_1614_ZTTS_CosyVoice2_Diag.exe --auto --shot
+.\demos\pascal\Binary\_1646_ZTTS_CosyVoice2_Story.exe --auto --shot
+.\demos\pascal\Binary\_1647_ZTTS_CosyVoice2_Duel.exe --auto --shot
+.\demos\pascal\Binary\_1648_ZTTS_CosyVoice2_PhrasePad.exe --auto --shot
 ```
 
 ### Build
@@ -70,4 +77,3 @@ lazbuild.exe demos\pascal\_1610_ZTTS_CosyVoice2_Studio\_1610_ZTTS_CosyVoice2_Stu
 ```
 
 Requires Lazarus 4.8 / FPC 3.2.2, the Z core Pascal units and the LingoFuse Pascal bindings (see `clients\pascal`).
-

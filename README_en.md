@@ -202,15 +202,18 @@ flowchart LR
 
 ---
 
-## Lazarus GUI demos (5)
+## Lazarus GUI demos (8, distinct showcase themes)
 
-Besides the CLI self-test, this repository ships five Lazarus + FPC (LCL) native Windows GUI demos, all using the same LingoFuse `ipc:tts` protocol:
+Besides the CLI self-test, this repository ships eight Lazarus + FPC (LCL) native Windows GUI demos under the **CosyVoice CloneLab** theme, all using the same LingoFuse `TTS` / `ipc:tts` endpoint:
 
-- `_1610_ZTTS_CosyVoice2_Studio` (Speaker Studio): Single-sentence voice workbench: type text, choose a voice, drag the speed slider, then synthesize, play the WAV, or open the output folder.
-- `_1611_ZTTS_CosyVoice2_Presets` (Preset Generator): Six built-in dubbing scenes (Product Launch, Tech News, Bedtime Story, Short Video Hook, Customer Greeting, Teaching Snippet); switching a scene fills editable copy and generates in one click.
-- `_1612_ZTTS_CosyVoice2_Batch` (Batch Reader): Multi-line batch synthesis: each line becomes its own WAV; queue and log update live on the right.
-- `_1613_ZTTS_CosyVoice2_Voices` (Voice Preview Room): Lists all voices exposed by the engine (default marked) and previews each voice with details.
-- `_1614_ZTTS_CosyVoice2_Diag` (Service Diagnostics): Eight end-to-end checks against the repository LingoFuse service (service_ready, client_connect, ping, tts_info, engine_present, list_voices, synth_roundtrip, engine_ready).
+- `_1610_ZTTS_CosyVoice2_Studio` (Clone Dubbing Desk / 克隆配音工作台): Single-sentence voice workbench
+- `_1611_ZTTS_CosyVoice2_Presets` (Dubbing Cards / 配音风格卡): Scene preset deck
+- `_1612_ZTTS_CosyVoice2_Batch` (Episode Queue / 长剧集队列): Batch reading queue
+- `_1613_ZTTS_CosyVoice2_Voices` (Voice Closet / 声音衣橱): Voice audition room
+- `_1614_ZTTS_CosyVoice2_Diag` (Engine Console / 引擎控制台): Engine health station
+- `_1646_ZTTS_CosyVoice2_Story` (Dubbing Timeline / 分镜配音时间线): Storyboard sequencer
+- `_1647_ZTTS_CosyVoice2_Duel` (Clone Duel / 双声克隆对决): A/B voice duel
+- `_1648_ZTTS_CosyVoice2_PhrasePad` (Dubbing Phraseboard / 配音词库板): Phrase palette
 
 Every form is a real `.lfm` design file paired with `.pas` event/business code (no batch creation of standard controls in code), body text >= 12pt, and purpose plus click path are printed at the top of each window. Each program supports `--auto` and `--shot`. See `demos/pascal/README.md` for click paths, run/build commands and `demos/pascal/LEDGER.md` for the id ledger.
 
@@ -218,7 +221,7 @@ Every form is a real `.lfm` design file paired with `.pas` event/business code (
 
 - GPU, CPU, Pascal, WebUI, and file-batch flows are verified on Windows x64; Linux scripts and path adaptation are provided but not re-tested on a Linux machine; macOS/ARM is untested.
 - Only the CosyVoice2-0.5B backend is included; other TTS engines are not included.
-- Desktop GUIs are provided as five Lazarus + FPC (LCL) programs (Studio / Presets / Batch / Voices / Diag) in `demos/pascal/`; in addition, the project provides a Pascal CLI demo, a responsive WebUI, and a text-file batch demo.
+- Desktop GUIs are provided as eight Lazarus + FPC (LCL) programs (5 core workbenches + 3 showcase roles) in `demos/pascal/`; in addition, the project provides a Pascal CLI demo, a responsive WebUI, and a text-file batch demo.
 - Default `device=auto`; `fp16=false` (stability first on older cards). The first model load takes about 80-100 seconds, and random sampling can slightly vary durations and RTF.
 - Model weights, LingoFuse native runtimes, FPC, and Z core source are not distributed in Git; `engines/CosyVoice` is vendored upstream source (Apache-2.0).
 - Custom reference audio (zero-shot cloning) is provided only as an advanced API capability and is not exposed in the beginner WebUI; users must ensure they have the rights to use reference audio and comply with applicable regulations.

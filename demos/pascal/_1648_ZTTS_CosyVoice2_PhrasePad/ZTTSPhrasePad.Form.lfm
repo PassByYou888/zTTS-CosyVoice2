@@ -1,0 +1,411 @@
+object ZTTSPhrasePadForm: TZTTSPhrasePadForm
+  Left = 160
+  Top = 70
+  Width = 1280
+  Height = 860
+  Constraints.MinHeight = 780
+  Constraints.MinWidth = 1160
+  BorderStyle = bsSingle
+  Caption = 'CosyVoice CloneLab - Dubbing Phraseboard (Lazarus + FPC + LCL)'
+  ClientHeight = 860
+  ClientWidth = 1280
+  Color = 2101771
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  TextHeight = 24
+  object PnlHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 164
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 3349264
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object PaintBoxHeader: TPaintBox
+      Left = 0
+      Top = 0
+      Width = 1280
+      Height = 164
+      Align = alClient
+      OnPaint = PaintBoxHeaderPaint
+    end
+    object LblTitle: TLabel
+      Left = 20
+      Top = 10
+      Width = 980
+      Height = 42
+      Caption = 'CosyVoice CloneLab  ·  配音词库板 / Dubbing Phraseboard'
+      Font.Color = 16708320
+      Font.Height = -28
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object LblBadge: TLabel
+      Left = 860
+      Top = 18
+      Width = 396
+      Height = 26
+      Alignment = taRightJustify
+      AutoSize = False
+      Caption = 'COSYVOICE2  ·  LingoFuse ipc:tts'
+      Font.Color = 16631187
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object LblPurpose: TLabel
+      Left = 24
+      Top = 62
+      Width = 1232
+      Height = 94
+      AutoSize = False
+      Caption = '【零样本声线实验室 · 让每个角色拥有自己的声音】用途：CosyVoice CloneLab 台词积木板，把 cosyvoice2 常用短句做成一键拼接的词块台。点击路径：1. 点击句子按钮把词块追加到编辑区；2. 继续手改文案；3. 选音色与语速；4. 点击 [合成当前段落] 后播放。命令行 --auto 自动拼接两块示例并完成合成。'
+      Font.Color = 15788258
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+      WordWrap = True
+    end
+  end
+  object PnlMain: TPanel
+    Left = 0
+    Top = 164
+    Width = 1280
+    Height = 696
+    Align = alClient
+    BevelOuter = bvNone
+    Color = 2101771
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object PnlLeft: TPanel
+      Left = 0
+      Top = 0
+      Width = 480
+      Height = 696
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = 3152399
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object LblPadCap: TLabel
+        Left = 20
+        Top = 16
+        Width = 420
+        Height = 26
+        Caption = '1. 点击词块，把台词拼进右侧编辑区'
+        Font.Color = 15788258
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object BtnPhrase1: TButton
+        Tag = 1
+        Left = 20
+        Top = 48
+        Width = 440
+        Height = 54
+        Caption = '校准'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        TabOrder = 0
+        OnClick = BtnPhraseClick
+      end
+      object BtnPhrase2: TButton
+        Tag = 2
+        Left = 20
+        Top = 112
+        Width = 440
+        Height = 54
+        Caption = '开场'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        TabOrder = 1
+        OnClick = BtnPhraseClick
+      end
+      object BtnPhrase3: TButton
+        Tag = 3
+        Left = 20
+        Top = 176
+        Width = 440
+        Height = 54
+        Caption = '中文'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        TabOrder = 2
+        OnClick = BtnPhraseClick
+      end
+      object BtnPhrase4: TButton
+        Tag = 4
+        Left = 20
+        Top = 240
+        Width = 440
+        Height = 54
+        Caption = '叙事'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        TabOrder = 3
+        OnClick = BtnPhraseClick
+      end
+      object BtnPhrase5: TButton
+        Tag = 5
+        Left = 20
+        Top = 304
+        Width = 440
+        Height = 54
+        Caption = '广告'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        TabOrder = 4
+        OnClick = BtnPhraseClick
+      end
+      object BtnPhrase6: TButton
+        Tag = 6
+        Left = 20
+        Top = 368
+        Width = 440
+        Height = 54
+        Caption = '结尾'
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        TabOrder = 5
+        OnClick = BtnPhraseClick
+      end
+      object BtnClear: TButton
+        Left = 20
+        Top = 440
+        Width = 200
+        Height = 42
+        Caption = '清空编辑区'
+        TabOrder = 6
+        OnClick = BtnClearClick
+      end
+      object LblPadTip: TLabel
+        Left = 20
+        Top = 504
+        Width = 440
+        Height = 130
+        AutoSize = False
+        Caption = '提示：词块只负责拼接文本，点击后可以继续手动编辑。每次合成都会走同一个 LingoFuse ipc:tts 服务，界面不会重复创建任何运行时控件。'
+        Font.Color = 12100500
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Transparent = True
+        WordWrap = True
+      end
+    end
+    object PnlRight: TPanel
+      Left = 480
+      Top = 0
+      Width = 800
+      Height = 696
+      Align = alClient
+      BevelOuter = bvNone
+      Color = 4006164
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object LblTextCap: TLabel
+        Left = 22
+        Top = 16
+        Width = 500
+        Height = 26
+        Caption = '2. 当前段落（可继续编辑）'
+        Font.Color = 15788258
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object MemoText: TMemo
+        Left = 22
+        Top = 48
+        Width = 756
+        Height = 220
+        Color = 16579320
+        Font.Color = 2758415
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        ScrollBars = ssAutoVertical
+        TabOrder = 0
+        WordWrap = True
+      end
+      object LblVoiceCap: TLabel
+        Left = 22
+        Top = 284
+        Width = 100
+        Height = 24
+        Caption = '3. 音色'
+        Font.Color = 15788258
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object CmbVoice: TComboBox
+        Left = 22
+        Top = 314
+        Width = 340
+        Height = 34
+        Color = 16579320
+        Font.Color = 2758415
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Style = csDropDownList
+        TabOrder = 1
+      end
+      object LblSpeedCap: TLabel
+        Left = 386
+        Top = 284
+        Width = 90
+        Height = 24
+        Caption = '4. 语速'
+        Font.Color = 15788258
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object LblSpeedVal: TLabel
+        Left = 654
+        Top = 284
+        Width = 120
+        Height = 24
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = '1.00x'
+        Font.Color = 15651618
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Transparent = True
+      end
+      object TrkSpeed: TTrackBar
+        Left = 386
+        Top = 314
+        Width = 390
+        Height = 34
+        Max = 200
+        Min = 50
+        Position = 100
+        Frequency = 25
+        TabOrder = 2
+        OnChange = TrkSpeedChange
+      end
+      object BtnSpeak: TButton
+        Left = 22
+        Top = 366
+        Width = 220
+        Height = 48
+        Caption = '合成当前段落'
+        Default = True
+        TabOrder = 3
+        OnClick = BtnSpeakClick
+      end
+      object BtnPlay: TButton
+        Left = 256
+        Top = 366
+        Width = 170
+        Height = 48
+        Caption = '播放结果'
+        TabOrder = 4
+        OnClick = BtnPlayClick
+      end
+      object BtnFolder: TButton
+        Left = 440
+        Top = 366
+        Width = 180
+        Height = 48
+        Caption = '打开输出目录'
+        TabOrder = 5
+        OnClick = BtnFolderClick
+      end
+      object ProgressBusy: TProgressBar
+        Left = 22
+        Top = 422
+        Width = 756
+        Height = 16
+        TabOrder = 6
+      end
+      object LblStatus: TLabel
+        Left = 22
+        Top = 446
+        Width = 756
+        Height = 32
+        AutoSize = False
+        Caption = '正在准备服务...'
+        Font.Color = 15788258
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+      end
+      object LblResultCap: TLabel
+        Left = 22
+        Top = 480
+        Width = 300
+        Height = 26
+        Caption = '5. 本次合成结果'
+        Font.Color = 15788258
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object MemoResult: TMemo
+        Left = 22
+        Top = 508
+        Width = 756
+        Height = 182
+        Color = 16579320
+        Font.Color = 2758415
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        ParentFont = False
+        ReadOnly = True
+        ScrollBars = ssAutoVertical
+        TabOrder = 7
+        WordWrap = True
+      end
+    end
+  end
+  object TimerPoll: TTimer
+    Enabled = False
+    Interval = 250
+    OnTimer = TimerPollTimer
+    Left = 1080
+    Top = 30
+  end
+end

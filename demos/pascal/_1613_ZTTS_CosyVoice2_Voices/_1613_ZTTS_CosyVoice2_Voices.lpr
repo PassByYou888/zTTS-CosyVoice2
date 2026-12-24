@@ -1,5 +1,5 @@
 program _1613_ZTTS_CosyVoice2_Voices;
-{ _1613_ZTTS_CosyVoice2_Voices - zTTS-CosyVoice2 Voice Preview (Lazarus + FPC + LCL).
+{ _1613_ZTTS_CosyVoice2_Voices - zTTS-CosyVoice2 Voices (Lazarus + FPC + LCL).
   UI is defined in the paired .lfm design file; this program only boots it.
   Command line: --auto  --endpoint=ipc:tts  --shot=<png path> }
 {$mode objfpc}{$H+}
@@ -17,7 +17,7 @@ begin
   RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
-  Application.Title := 'zTTS-CosyVoice2 Voice Preview';
+  Application.Title := 'CosyVoice CloneLab - Voice Closet';
   Application.CreateForm(TZTTSVoicesForm, ZTTSVoicesForm);
   Application.Run;
   ExitCode := GDemoExitCode;
