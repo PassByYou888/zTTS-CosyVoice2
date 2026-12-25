@@ -1,5 +1,8 @@
 # Build and Run Guide (Windows and Linux)
 
+> **Z core units are bundled**: the complete Z core Pascal source copy ships in `demos\pascal\zcore`; `-ZCoreDir` / `Z_CORE_DIR` defaults to that folder, so no external Z core path is required.
+
+
 This guide is written in the order a beginner can copy and run. Both platforms share the same Python service and demos; the Pascal CLI is verified on Windows x64.
 
 ## 0. Shortest path (Windows x64)

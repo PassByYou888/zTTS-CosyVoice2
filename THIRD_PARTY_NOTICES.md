@@ -26,7 +26,7 @@ Project-owned code and documentation in zTTS-CosyVoice2 (`tts_lf_service.py`, `s
 ## 3. Third-party runtime dependencies (not distributed in the repository)
 
 - PyTorch 2.6.0 / torchaudio 2.6.0 (BSD-3-Clause, https://github.com/pytorch/pytorch); the complete Python dependency list is in `requirements/engine-cosyvoice2-py311.txt`, including transformers 4.51.3 (Apache-2.0), diffusers 0.29.0 (Apache-2.0), conformer 0.3.2 (MIT), HyperPyYAML 1.2.3 (MIT), librosa 0.10.2 (ISC), soundfile 0.12.1 (BSD-3-Clause), onnxruntime 1.18.0 (MIT), modelscope (Apache-2.0), and others.
-- Python, Lazarus/FPC, and Z core libraries follow their respective upstream licenses; this repository does not distribute Z core source, the FPC compiler, or the LingoFuse native runtime in Git.
+- Python, Lazarus/FPC, and Z core libraries follow their respective upstream licenses; the complete Z core source copy is bundled in demos\pascal\zcore; the FPC compiler and the LingoFuse native runtime are not distributed in Git.
 - PowerShell scripts are used on Windows for runtime staging, builds, and demo startup; Linux scripts are under `scripts/*.sh`.
 
 ## 4. Usage and redistribution notes

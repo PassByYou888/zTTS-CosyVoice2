@@ -45,7 +45,7 @@ Default voice: default_zh_female (bundled reference audio assets/voices/default_
 - Linux scripts and path adaptation are included but not re-tested on a Linux machine in this delivery.
 - Linux `ipc:tts` requires a platform LingoFuse native library; without it use `scripts/run_selftest.sh`.
 - Pascal demo verified on Windows x64 FPC 3.2.2 only; Linux/macOS/ARM and Delphi runtime are unverified.
-- Model weights, LingoFuse binaries, FPC, and Z core units are not in Git.
+- Model weights, LingoFuse binaries, and FPC are not in Git; the complete Z core source copy is bundled in demos\pascal\zcore.
 - Custom reference voice is API-only, not exposed in WebUI; users must hold rights to reference audio.
 
 ## Docs
