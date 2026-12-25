@@ -206,14 +206,14 @@ flowchart LR
 
 Besides the CLI self-test, this repository ships eight Lazarus + FPC (LCL) native Windows GUI demos under the **CosyVoice CloneLab** theme, all using the same LingoFuse `TTS` / `ipc:tts` endpoint:
 
-- `_1610_ZTTS_CosyVoice2_Studio` (Clone Dubbing Desk / 克隆配音工作台): Single-sentence voice workbench
-- `_1611_ZTTS_CosyVoice2_Presets` (Dubbing Cards / 配音风格卡): Scene preset deck
-- `_1612_ZTTS_CosyVoice2_Batch` (Episode Queue / 长剧集队列): Batch reading queue
-- `_1613_ZTTS_CosyVoice2_Voices` (Voice Closet / 声音衣橱): Voice audition room
-- `_1614_ZTTS_CosyVoice2_Diag` (Engine Console / 引擎控制台): Engine health station
-- `_1646_ZTTS_CosyVoice2_Story` (Dubbing Timeline / 分镜配音时间线): Storyboard sequencer
-- `_1647_ZTTS_CosyVoice2_Duel` (Clone Duel / 双声克隆对决): A/B voice duel
-- `_1648_ZTTS_CosyVoice2_PhrasePad` (Dubbing Phraseboard / 配音词库板): Phrase palette
+- `_1610_ZTTS_CosyVoice2_Studio` (Clone Dubbing Desk): Single-sentence voice workbench
+- `_1611_ZTTS_CosyVoice2_Presets` (Dubbing Cards): Scene preset deck
+- `_1612_ZTTS_CosyVoice2_Batch` (Episode Queue): Batch reading queue
+- `_1613_ZTTS_CosyVoice2_Voices` (Voice Closet): Voice audition room
+- `_1614_ZTTS_CosyVoice2_Diag` (Engine Console): Engine health station
+- `_1646_ZTTS_CosyVoice2_Story` (Dubbing Timeline): Storyboard sequencer
+- `_1647_ZTTS_CosyVoice2_Duel` (Clone Duel): A/B voice duel
+- `_1648_ZTTS_CosyVoice2_PhrasePad` (Dubbing Phraseboard): Phrase palette
 
 Every form is a real `.lfm` design file paired with `.pas` event/business code (no batch creation of standard controls in code), body text >= 12pt, and purpose plus click path are printed at the top of each window. Each program supports `--auto` and `--shot`. See `demos/pascal/README.md` for click paths, run/build commands and `demos/pascal/LEDGER.md` for the id ledger.
 
